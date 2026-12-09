@@ -10,7 +10,7 @@
     "check:release": "npm run check:assets && npm run check:purchases && npm run check:experience && npm run check:types && npm run build && node scripts/check-build-output.mjs",
     "format": "bun fmt .",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run check:release && wrangler deploy",
     "cf-typegen": "wrangler types",
     "check:assets": "node scripts/check-catalog-assets.mjs",
     "check:purchases": "node scripts/check-purchase-links.mjs",
