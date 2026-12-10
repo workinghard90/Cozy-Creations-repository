@@ -8,8 +8,16 @@ import { button } from "~/components/buttonStyles";
 import { ReservedAmazonButton } from "~/components/ReservedAmazonButton";
 import { StatusBadge } from "~/components/StatusBadge";
 import { COLLECTION_ACCENTS } from "~/components/collectionStyles";
-import { assetSrc, collectionHref, getCatalogEntry, statusBadgeTone } from "~/data/catalog";
+import { assetSrc, collectionHref, getCatalogEntry, getMileageLayouts, mileageListingSlug, statusBadgeTone } from "~/data/catalog";
+import type { CatalogProduct } from "~/data/catalog";
 import { pageMeta } from "~/lib/seo";
+
+function mileageLayoutsFor(collectionSlug: string, productSlug: string) {
+  if (collectionSlug !== "logbooks-journals") return undefined;
+  const mileage = getMileageLayouts();
+  return mileage && [mileageListingSlug, mileage.standard.slug, mileage.compact.slug].includes(productSlug)
+    ? mileage : undefined;
+}
 
 /**
  * THE product detail route — one dynamic route serves every product in the
@@ -22,6 +30,9 @@ export const Route = createFileRoute("/books/$collection/$product")({
     const entry = getCatalogEntry(params.collection, params.product);
     if (!entry) {
       return { meta: [{ title: "Not found | Cozy Creations by Autumn™" }] };
+    }
+    if (mileageLayoutsFor(params.collection, params.product)) {
+      return pageMeta("Business Mileage Logbook", "Compare the Standard and Compact layouts, preview both interiors, and choose your edition on Amazon.");
     }
     const { product } = entry;
     const specSummary = product.specs?.length ? ` ${product.specs.join(" · ")}.` : "";
@@ -46,6 +57,8 @@ function ProductDetailPage() {
   // Gate the route: unknown collection/product slugs render the branded 404.
   const entry = getCatalogEntry(collectionSlug, productSlug);
   if (!entry) throw notFound();
+  const mileage = mileageLayoutsFor(collectionSlug, productSlug);
+  if (mileage) return <MileageLayoutDetail {...mileage} />;
   const { collection, product } = entry;
   const accent = COLLECTION_ACCENTS[collection.accent];
   // A verified listing must never activate checkout while a title is still coming soon.
@@ -195,6 +208,74 @@ function ProductDetailPage() {
           </section>
         ) : null}
         {!purchaseUrl ? <p className="mt-8 text-sm text-ink-soft">Amazon purchase links will appear after publication is confirmed.</p> : null}
+      </Container>
+    </main>
+  );
+}
+
+function MileageLayoutDetail({ standard, compact }: { standard: CatalogProduct; compact: CatalogProduct }) {
+  const layouts = [
+    { name: "Standard", item: standard, detail: "Larger text and more room to write · 5 trips per page" },
+    { name: "Compact", item: compact, detail: "Smaller text to fit more entries · 8 trips per page" },
+  ];
+  const sharedPreviews = compact.sampleAssets?.filter((sample) => !sample.src.endsWith("/trip-record.webp")) ?? [];
+
+  return (
+    <main id="main-content" tabIndex={-1} className="flex-1">
+      <Container className="pb-16 pt-6 sm:pb-24 sm:pt-8">
+        <Link to="/books/logbooks-journals" className={button("secondary", "md")}>
+          <span aria-hidden="true">←</span> Back to Logbooks &amp; Journals
+        </Link>
+        <article className="mt-6 grid items-center gap-8 rounded-3xl border border-ink/10 bg-white p-5 shadow-soft sm:p-8 lg:grid-cols-[1fr_0.6fr]">
+          <div>
+            <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Business Mileage Logbook</h1>
+            <p className="mt-4 leading-relaxed text-ink/85">Same book cover, two ways to log your trips. Both layouts are 6 × 9 inches and 120 pages.</p>
+            <a href="#choose-mileage-layout" className={button("primary", "md", "mt-6 text-center")}>Compare layouts</a>
+          </div>
+          <ArtworkFrame src={assetSrc(compact.coverAsset)} alt="Business Mileage Logbook front cover" ratio="portrait" icon="book" tone="brand" label="Official cover coming soon" loading="eager" className="mx-auto w-full max-w-[14rem]" />
+        </article>
+        <section aria-labelledby="choose-mileage-layout" className="mt-10">
+          <h2 id="choose-mileage-layout" className="scroll-mt-24 font-display text-2xl font-semibold text-ink sm:text-3xl">Choose your layout</h2>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {layouts.map(({ name, item, detail }) => {
+              const purchaseUrl = item.status === "available" ? item.amazonUrl : undefined;
+              const sample = item.sampleAssets?.find((candidate) => candidate.src.endsWith("/trip-record.webp"));
+              return (
+                <article key={item.id} className="rounded-2xl border border-ink/10 bg-white p-5 shadow-soft">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="font-display text-2xl font-semibold text-ink">{name}</h3>
+                    <StatusBadge tone={statusBadgeTone(item.status)} />
+                  </div>
+                  <p className="mt-2 leading-relaxed text-ink/85">{detail}</p>
+                  {purchaseUrl ? (
+                    <a href={purchaseUrl} target="_blank" rel="noopener noreferrer" className={button("primary", "md", "mt-4 w-full text-center sm:w-auto")}>
+                      {item.amazonLabel}
+                    </a>
+                  ) : <ReservedAmazonButton note="Amazon link coming soon" />}
+                  {sample ? (
+                    <figure className="mt-5 rounded-xl border border-ink/10 bg-white p-3">
+                      <img src={assetSrc(sample.src)} alt={sample.alt} width={960} height={1440} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-xs" />
+                      <figcaption className="mt-3 text-center text-sm text-ink-soft">{name} sample page</figcaption>
+                    </figure>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+        {sharedPreviews.length > 0 ? (
+          <section aria-labelledby="mileage-preview-heading" className="mt-10">
+            <h2 id="mileage-preview-heading" className="font-display text-2xl font-semibold text-ink">Cover and title page</h2>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {sharedPreviews.map((sample) => (
+                <figure key={sample.src} className="rounded-2xl border border-ink/10 bg-white p-3 shadow-soft">
+                  <img src={assetSrc(sample.src)} alt={sample.alt} loading="lazy" decoding="async" className="mx-auto h-72 w-full object-contain" />
+                  <figcaption className="mt-3 text-center text-sm text-ink-soft">{sample.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </Container>
     </main>
   );

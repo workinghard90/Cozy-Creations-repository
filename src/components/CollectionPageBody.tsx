@@ -11,7 +11,7 @@ import {
   collectionBadgeTone,
   collectionCountLabel,
   getCollection,
-  productsInCollection,
+  listingProductsInCollection,
 } from "~/data/catalog";
 import type { CollectionId } from "~/data/catalog";
 
@@ -24,7 +24,7 @@ import type { CollectionId } from "~/data/catalog";
 export function CollectionPageBody({ collectionId }: { collectionId: CollectionId }) {
   const collection = getCollection(collectionId);
   if (!collection) throw notFound();
-  const items = productsInCollection(collection.id);
+  const items = listingProductsInCollection(collection.id);
   const accent = COLLECTION_ACCENTS[collection.accent];
   const seriesGroups = bookSeries
     .filter((series) => series.collectionId === collection.id)

@@ -250,6 +250,9 @@ export const products: CatalogProduct[] = [
     specs: ["6 × 9 in", "120 pages", "Standard trip layout"],
     amazonUrl: "https://www.amazon.com/dp/B0HSN4GN3R",
     amazonLabel: "Shop the standard layout on Amazon",
+    sampleAssets: [
+      { src: "/samples/business-mileage-logbook-standard/trip-record.webp", caption: "Standard trip mileage record", alt: "Blank standard mileage record with five trips, larger text, and room to write dates, routes, purpose, odometer readings, and miles" },
+    ],
   },
   {
     id: "business-mileage-logbook-compact",
@@ -391,13 +394,38 @@ export function productsInCollection(collectionId: CollectionId): CatalogProduct
 }
 
 /** Resolve a collection + product pair from URL slugs (dynamic product route). */
+export const mileageListingSlug = "business-mileage-logbook";
+
+export function getMileageLayouts() {
+  const standard = products.find((product) => product.id === "business-mileage-logbook-standard");
+  const compact = products.find((product) => product.id === "business-mileage-logbook-compact");
+  return standard && compact ? { standard, compact } : undefined;
+}
+
+/** Group layouts for shoppers without changing the underlying catalog or ASINs. */
+export function listingProductsInCollection(collectionId: CollectionId): CatalogProduct[] {
+  const items = productsInCollection(collectionId);
+  const mileage = collectionId === "logbooks-journals" ? getMileageLayouts() : undefined;
+  if (!mileage) return items;
+  return items.filter((item) => item.id !== mileage.compact.id).map((item) =>
+    item.id === mileage.standard.id ? {
+      ...mileage.compact,
+      slug: mileageListingSlug,
+      description: "Choose Standard for larger text and more writing room, or Compact to fit more trips on each page.",
+      status: mileage.standard.status === "available" ? "available" : mileage.compact.status,
+    } : item,
+  );
+}
+
 export function getCatalogEntry(
   collectionSlug: string,
   productSlug: string,
 ): { collection: CatalogCollection; product: CatalogProduct } | undefined {
   const collection = getCollectionBySlug(collectionSlug);
   if (!collection) return undefined;
-  const product = productsInCollection(collection.id).find(
+  const product = (productSlug === mileageListingSlug
+    ? listingProductsInCollection(collection.id)
+    : productsInCollection(collection.id)).find(
     (candidate) => candidate.slug === productSlug,
   );
   if (!product) return undefined;
@@ -431,7 +459,7 @@ export function collectionBadgeTone(
 
 /** Computed count line, e.g. "1 title coming soon" — updates automatically as the catalog grows. */
 export function collectionCountLabel(collection: CatalogCollection): string {
-  const items = productsInCollection(collection.id);
+  const items = listingProductsInCollection(collection.id);
   if (items.length === 0) {
     return collection.id === "artwork-and-gifts"
       ? "Stickers & prints in the studio"
