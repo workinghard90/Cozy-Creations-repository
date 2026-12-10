@@ -261,7 +261,9 @@ export const products: CatalogProduct[] = [
     specs: ["6 × 9 in", "120 pages", "More trips per page"],
     amazonUrl: "https://www.amazon.com/dp/B0HSN5QVLS",
     amazonLabel: "Shop the compact layout on Amazon",
+    coverAsset: "/covers/business-mileage-logbook-compact.webp",
     sampleAssets: [
+      { src: "/samples/business-mileage-logbook-compact/front-cover.webp", caption: "Front cover", alt: "Business Mileage Logbook front cover with silver lettering over a winding mountain road" },
       { src: "/samples/business-mileage-logbook-compact/title-page.webp", caption: "Interior title page", alt: "Business Mileage Logbook interior title page with blank fields for owner or business and record period" },
       { src: "/samples/business-mileage-logbook-compact/trip-record.webp", caption: "Trip mileage record", alt: "Blank mileage record with eight trip entries and fields for dates, routes, purpose, odometer readings, and miles" },
     ],
