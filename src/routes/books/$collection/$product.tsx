@@ -51,6 +51,38 @@ function ProductDetailPage() {
   // A verified listing must never activate checkout while a title is still coming soon.
   const purchaseUrl = product.status === "available" ? product.amazonUrl : undefined;
 
+  const prioritizePurchase = product.id === "vehicle-maintenance-logbook" && Boolean(purchaseUrl);
+  const purchaseActions = (
+    <div className={prioritizePurchase ? "mt-4" : "mt-8"}>
+      {purchaseUrl ? (
+        <div className={prioritizePurchase ? "flex flex-col gap-2 sm:flex-row sm:flex-wrap" : "flex flex-wrap gap-3"}>
+          <a
+            href={purchaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={button("primary", prioritizePurchase ? "md" : "lg", "text-center")}
+          >
+            <CartDoodle className="h-5 w-5 shrink-0" aria-hidden="true" />
+            {product.amazonLabel ?? "Buy on Amazon"}
+          </a>
+          {product.hardcover && (
+            <a
+              href={`https://www.amazon.com/dp/${product.hardcover.asin}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={button("primary", prioritizePurchase ? "md" : "lg", "text-center")}
+            >
+              <CartDoodle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {product.hardcover.label}
+            </a>
+          )}
+        </div>
+      ) : (
+        <ReservedAmazonButton note="Amazon link coming soon" />
+      )}
+    </div>
+  );
+
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">
       <Container className="pt-5 sm:pt-6">
@@ -97,6 +129,7 @@ function ProductDetailPage() {
               </h1>
               <StatusBadge tone={statusBadgeTone(product.status)} size="lg" />
             </div>
+            {prioritizePurchase && purchaseActions}
             <p className="mt-4 text-pretty leading-relaxed text-ink/85">{product.description}</p>
 
             {product.specs?.length ? (
@@ -112,29 +145,7 @@ function ProductDetailPage() {
               </ul>
             ) : null}
 
-            <div className="mt-8">
-              {purchaseUrl ? (
-                <div className="flex flex-wrap gap-3">
-                <a
-                  href={purchaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={button("primary", "lg")}
-                >
-                  <CartDoodle className="h-5 w-5" aria-hidden="true" />
-                  {product.amazonLabel ?? "Buy on Amazon"}
-                </a>
-                {product.hardcover && (
-                  <a href={`https://www.amazon.com/dp/${product.hardcover.asin}`} target="_blank" rel="noopener noreferrer" className={button("primary", "lg")}>
-                    <CartDoodle className="h-5 w-5" aria-hidden="true" />
-                    {product.hardcover.label}
-                  </a>
-                )}
-                </div>
-              ) : (
-                <ReservedAmazonButton note="Amazon link coming soon" />
-              )}
-            </div>
+            {!prioritizePurchase && purchaseActions}
 
             <div className="mt-8">
               <Link

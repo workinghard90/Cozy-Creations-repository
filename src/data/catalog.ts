@@ -237,8 +237,8 @@ export const products: CatalogProduct[] = [
     ],
     coverAsset: "/covers/vehicle-maintenance-logbook.png",
     amazonUrl: "https://www.amazon.com/dp/B0HQZHSDP3",
-    amazonLabel: "Paperback · $9.99",
-    hardcover: { asin: "B0HS1VXQJZ", label: "Hardcover · $15.99" },
+    amazonLabel: "Buy paperback on Amazon · $9.99",
+    hardcover: { asin: "B0HS1VXQJZ", label: "Buy hardcover on Amazon · $15.99" },
   },
   {
     id: "business-mileage-logbook-standard",
