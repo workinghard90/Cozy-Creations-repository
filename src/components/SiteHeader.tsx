@@ -10,6 +10,7 @@ import { bookCollections, collectionHref } from "~/data/catalog";
 /** Top-level nav items — the four book collections live in the Books group below. */
 const NAV_ITEMS = [
   { to: "/", label: "Home" },
+  { to: "/shop", label: "Shop" },
   { to: "/pips-cloud-magic", label: "Pip's Cloud Magic" },
   { to: "/artwork-and-gifts", label: "Artwork & Gifts" },
   { to: "/about", label: "About" },
@@ -68,7 +69,10 @@ export function SiteHeader() {
   }, [open]);
 
   const isActive = (to: string) =>
-    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
+    to === "/"
+      ? pathname === "/"
+      : pathname === to || pathname.startsWith(`${to}/`) ||
+        (to === "/shop" && pathname.startsWith("/apps/"));
 
   const navLinkClass = (active: boolean) =>
     `inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-bold transition-colors ${
@@ -87,22 +91,22 @@ export function SiteHeader() {
 
         {/* Desktop nav — the four book collections group under one Books dropdown */}
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.slice(0, 2).map((item) => (
+          {NAV_ITEMS.slice(0, 3).map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              aria-current={isActive(item.to) ? "page" : undefined}
+              aria-current={pathname === item.to ? "page" : isActive(item.to) ? true : undefined}
               className={navLinkClass(isActive(item.to))}
             >
               {item.label}
             </Link>
           ))}
           <BooksDropdown pathname={pathname} />
-          {NAV_ITEMS.slice(2).map((item) => (
+          {NAV_ITEMS.slice(3).map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              aria-current={isActive(item.to) ? "page" : undefined}
+              aria-current={pathname === item.to ? "page" : isActive(item.to) ? true : undefined}
               className={navLinkClass(isActive(item.to))}
             >
               {item.label}
@@ -163,12 +167,12 @@ export function SiteHeader() {
           aria-label="Mobile"
           className="flex flex-col gap-0.5 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5"
         >
-          {NAV_ITEMS.slice(0, 2).map((item) => (
+          {NAV_ITEMS.slice(0, 3).map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
-              aria-current={isActive(item.to) ? "page" : undefined}
+              aria-current={pathname === item.to ? "page" : isActive(item.to) ? true : undefined}
               className={mobileLinkClass(isActive(item.to))}
             >
               {item.label}
@@ -204,12 +208,12 @@ export function SiteHeader() {
           })}
 
           <div className="mt-2 border-t border-ink/10 pt-2">
-            {NAV_ITEMS.slice(2).map((item) => (
+            {NAV_ITEMS.slice(3).map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                aria-current={isActive(item.to) ? "page" : undefined}
+                aria-current={pathname === item.to ? "page" : isActive(item.to) ? true : undefined}
                 className={mobileLinkClass(isActive(item.to))}
               >
                 {item.label}

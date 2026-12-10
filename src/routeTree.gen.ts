@@ -9,42 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PipsCloudMagicRouteImport } from './routes/pips-cloud-magic'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BooksAndLogbooksRouteImport } from './routes/books-and-logbooks'
-import { Route as ArtworkAndGiftsRouteImport } from './routes/artwork-and-gifts'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BooksStorybooksRouteImport } from './routes/books/storybooks'
-import { Route as BooksOtherBooksRouteImport } from './routes/books/other-books'
-import { Route as BooksLogbooksJournalsRouteImport } from './routes/books/logbooks-journals'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArtworkAndGiftsRouteImport } from './routes/artwork-and-gifts'
+import { Route as BooksAndLogbooksRouteImport } from './routes/books-and-logbooks'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PipsCloudMagicRouteImport } from './routes/pips-cloud-magic'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as AppsCozyMaintenanceRouteImport } from './routes/apps/cozy-maintenance'
 import { Route as BooksColoringBooksRouteImport } from './routes/books/coloring-books'
+import { Route as BooksLogbooksJournalsRouteImport } from './routes/books/logbooks-journals'
+import { Route as BooksOtherBooksRouteImport } from './routes/books/other-books'
+import { Route as BooksStorybooksRouteImport } from './routes/books/storybooks'
 import { Route as BooksCollectionProductRouteImport } from './routes/books/$collection/$product'
 
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PipsCloudMagicRoute = PipsCloudMagicRouteImport.update({
-  id: '/pips-cloud-magic',
-  path: '/pips-cloud-magic',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BooksAndLogbooksRoute = BooksAndLogbooksRouteImport.update({
-  id: '/books-and-logbooks',
-  path: '/books-and-logbooks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArtworkAndGiftsRoute = ArtworkAndGiftsRouteImport.update({
-  id: '/artwork-and-gifts',
-  path: '/artwork-and-gifts',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -52,19 +34,44 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ArtworkAndGiftsRoute = ArtworkAndGiftsRouteImport.update({
+  id: '/artwork-and-gifts',
+  path: '/artwork-and-gifts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BooksStorybooksRoute = BooksStorybooksRouteImport.update({
-  id: '/books/storybooks',
-  path: '/books/storybooks',
+const BooksAndLogbooksRoute = BooksAndLogbooksRouteImport.update({
+  id: '/books-and-logbooks',
+  path: '/books-and-logbooks',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BooksOtherBooksRoute = BooksOtherBooksRouteImport.update({
-  id: '/books/other-books',
-  path: '/books/other-books',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PipsCloudMagicRoute = PipsCloudMagicRouteImport.update({
+  id: '/pips-cloud-magic',
+  path: '/pips-cloud-magic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsCozyMaintenanceRoute = AppsCozyMaintenanceRouteImport.update({
+  id: '/apps/cozy-maintenance',
+  path: '/apps/cozy-maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksColoringBooksRoute = BooksColoringBooksRouteImport.update({
+  id: '/books/coloring-books',
+  path: '/books/coloring-books',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BooksLogbooksJournalsRoute = BooksLogbooksJournalsRouteImport.update({
@@ -72,9 +79,14 @@ const BooksLogbooksJournalsRoute = BooksLogbooksJournalsRouteImport.update({
   path: '/books/logbooks-journals',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BooksColoringBooksRoute = BooksColoringBooksRouteImport.update({
-  id: '/books/coloring-books',
-  path: '/books/coloring-books',
+const BooksOtherBooksRoute = BooksOtherBooksRouteImport.update({
+  id: '/books/other-books',
+  path: '/books/other-books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksStorybooksRoute = BooksStorybooksRouteImport.update({
+  id: '/books/storybooks',
+  path: '/books/storybooks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BooksCollectionProductRoute = BooksCollectionProductRouteImport.update({
@@ -91,6 +103,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/pips-cloud-magic': typeof PipsCloudMagicRoute
   '/privacy': typeof PrivacyRoute
+  '/shop': typeof ShopRoute
+  '/apps/cozy-maintenance': typeof AppsCozyMaintenanceRoute
   '/books/coloring-books': typeof BooksColoringBooksRoute
   '/books/logbooks-journals': typeof BooksLogbooksJournalsRoute
   '/books/other-books': typeof BooksOtherBooksRoute
@@ -105,6 +119,8 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/pips-cloud-magic': typeof PipsCloudMagicRoute
   '/privacy': typeof PrivacyRoute
+  '/shop': typeof ShopRoute
+  '/apps/cozy-maintenance': typeof AppsCozyMaintenanceRoute
   '/books/coloring-books': typeof BooksColoringBooksRoute
   '/books/logbooks-journals': typeof BooksLogbooksJournalsRoute
   '/books/other-books': typeof BooksOtherBooksRoute
@@ -120,6 +136,8 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/pips-cloud-magic': typeof PipsCloudMagicRoute
   '/privacy': typeof PrivacyRoute
+  '/shop': typeof ShopRoute
+  '/apps/cozy-maintenance': typeof AppsCozyMaintenanceRoute
   '/books/coloring-books': typeof BooksColoringBooksRoute
   '/books/logbooks-journals': typeof BooksLogbooksJournalsRoute
   '/books/other-books': typeof BooksOtherBooksRoute
@@ -136,6 +154,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/pips-cloud-magic'
     | '/privacy'
+    | '/shop'
+    | '/apps/cozy-maintenance'
     | '/books/coloring-books'
     | '/books/logbooks-journals'
     | '/books/other-books'
@@ -150,6 +170,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/pips-cloud-magic'
     | '/privacy'
+    | '/shop'
+    | '/apps/cozy-maintenance'
     | '/books/coloring-books'
     | '/books/logbooks-journals'
     | '/books/other-books'
@@ -164,6 +186,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/pips-cloud-magic'
     | '/privacy'
+    | '/shop'
+    | '/apps/cozy-maintenance'
     | '/books/coloring-books'
     | '/books/logbooks-journals'
     | '/books/other-books'
@@ -179,6 +203,8 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   PipsCloudMagicRoute: typeof PipsCloudMagicRoute
   PrivacyRoute: typeof PrivacyRoute
+  ShopRoute: typeof ShopRoute
+  AppsCozyMaintenanceRoute: typeof AppsCozyMaintenanceRoute
   BooksColoringBooksRoute: typeof BooksColoringBooksRoute
   BooksLogbooksJournalsRoute: typeof BooksLogbooksJournalsRoute
   BooksOtherBooksRoute: typeof BooksOtherBooksRoute
@@ -188,39 +214,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pips-cloud-magic': {
-      id: '/pips-cloud-magic'
-      path: '/pips-cloud-magic'
-      fullPath: '/pips-cloud-magic'
-      preLoaderRoute: typeof PipsCloudMagicRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/books-and-logbooks': {
-      id: '/books-and-logbooks'
-      path: '/books-and-logbooks'
-      fullPath: '/books-and-logbooks'
-      preLoaderRoute: typeof BooksAndLogbooksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/artwork-and-gifts': {
-      id: '/artwork-and-gifts'
-      path: '/artwork-and-gifts'
-      fullPath: '/artwork-and-gifts'
-      preLoaderRoute: typeof ArtworkAndGiftsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -230,25 +228,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/artwork-and-gifts': {
+      id: '/artwork-and-gifts'
+      path: '/artwork-and-gifts'
+      fullPath: '/artwork-and-gifts'
+      preLoaderRoute: typeof ArtworkAndGiftsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/books/storybooks': {
-      id: '/books/storybooks'
-      path: '/books/storybooks'
-      fullPath: '/books/storybooks'
-      preLoaderRoute: typeof BooksStorybooksRouteImport
+    '/books-and-logbooks': {
+      id: '/books-and-logbooks'
+      path: '/books-and-logbooks'
+      fullPath: '/books-and-logbooks'
+      preLoaderRoute: typeof BooksAndLogbooksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/books/other-books': {
-      id: '/books/other-books'
-      path: '/books/other-books'
-      fullPath: '/books/other-books'
-      preLoaderRoute: typeof BooksOtherBooksRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pips-cloud-magic': {
+      id: '/pips-cloud-magic'
+      path: '/pips-cloud-magic'
+      fullPath: '/pips-cloud-magic'
+      preLoaderRoute: typeof PipsCloudMagicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps/cozy-maintenance': {
+      id: '/apps/cozy-maintenance'
+      path: '/apps/cozy-maintenance'
+      fullPath: '/apps/cozy-maintenance'
+      preLoaderRoute: typeof AppsCozyMaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/coloring-books': {
+      id: '/books/coloring-books'
+      path: '/books/coloring-books'
+      fullPath: '/books/coloring-books'
+      preLoaderRoute: typeof BooksColoringBooksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/books/logbooks-journals': {
@@ -258,11 +291,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksLogbooksJournalsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/books/coloring-books': {
-      id: '/books/coloring-books'
-      path: '/books/coloring-books'
-      fullPath: '/books/coloring-books'
-      preLoaderRoute: typeof BooksColoringBooksRouteImport
+    '/books/other-books': {
+      id: '/books/other-books'
+      path: '/books/other-books'
+      fullPath: '/books/other-books'
+      preLoaderRoute: typeof BooksOtherBooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/storybooks': {
+      id: '/books/storybooks'
+      path: '/books/storybooks'
+      fullPath: '/books/storybooks'
+      preLoaderRoute: typeof BooksStorybooksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/books/$collection/$product': {
@@ -283,6 +323,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   PipsCloudMagicRoute: PipsCloudMagicRoute,
   PrivacyRoute: PrivacyRoute,
+  ShopRoute: ShopRoute,
+  AppsCozyMaintenanceRoute: AppsCozyMaintenanceRoute,
   BooksColoringBooksRoute: BooksColoringBooksRoute,
   BooksLogbooksJournalsRoute: BooksLogbooksJournalsRoute,
   BooksOtherBooksRoute: BooksOtherBooksRoute,
@@ -292,12 +334,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
