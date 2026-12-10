@@ -17,6 +17,7 @@ import {
   collectionLinkLabel,
   collections,
   products,
+  statusBadgeTone,
 } from "~/data/catalog";
 import { pageMeta } from "~/lib/seo";
 
@@ -129,7 +130,7 @@ function Home() {
         </div>
       </Container>
 
-      {/* Practical-book spotlight: an honest preview, not a premature sales pitch. */}
+      {/* Practical-book spotlight: use the same availability as the catalog. */}
       {LOGBOOK ? (
         <Container className="pb-12 sm:pb-16">
           <div className="grid items-center gap-7 rounded-3xl border border-gold/40 bg-white p-5 shadow-soft sm:p-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12 lg:p-10">
@@ -147,10 +148,10 @@ function Home() {
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-ink-soft">For the practical side of life</p>
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">{LOGBOOK.title}</h2>
-                <StatusBadge tone="comingSoon" />
+                <StatusBadge tone={statusBadgeTone(LOGBOOK.status)} />
               </div>
               <p className="mt-4 leading-relaxed text-ink/85">
-                Keep service quotes, completed repairs, parts, and costs together. Explore the actual interior previews before publication.
+                Keep service quotes, completed repairs, parts, and costs together. Preview sample pages from the logbook.
               </p>
               <p className="mt-3 text-sm font-semibold text-ink-soft">120 pages · 40 two-page repair records · 25 notes pages</p>
               <Link
@@ -158,7 +159,7 @@ function Home() {
                 params={{ collection: "logbooks-journals", product: "vehicle-maintenance-logbook" }}
                 className={button("primary", "md", "mt-6 w-full sm:w-auto")}
               >
-                Preview the Logbook
+                View the Logbook
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
