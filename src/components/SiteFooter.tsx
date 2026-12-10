@@ -6,6 +6,7 @@ import { SparkleDoodle } from "./doodles";
 
 const FOOTER_LINKS = [
   { to: "/", label: "Home" },
+  { to: "/shop", label: "Shop" },
   { to: "/pips-cloud-magic", label: "Pip's Cloud Magic" },
   { to: "/books/logbooks-journals", label: "Logbooks & Journals" },
   { to: "/books/coloring-books/pips-cloud-magic-coloring-book", label: "Preview Pip’s Coloring Book" },
