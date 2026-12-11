@@ -20,7 +20,7 @@ const features = [
 
 function CozyMaintenancePage() {
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" tabIndex={-1} className="flex-1">
       <section className="border-b border-ink/10 bg-red-soft/50">
         <Container className="py-8 sm:py-12">
           <Link to="/shop" className={button("quiet")}><span aria-hidden="true">←</span> Back to the Shop</Link>

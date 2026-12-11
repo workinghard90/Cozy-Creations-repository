@@ -18,7 +18,7 @@ const labelClass = "text-xs font-bold uppercase tracking-[0.2em] text-red-deep";
 
 function ShopPage() {
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" tabIndex={-1} className="flex-1">
       <section className="border-b border-ink/10 bg-gold-soft/40">
         <Container className="py-12 sm:py-16">
           <p className={labelClass}>Cozy Creations by Autumn™</p>

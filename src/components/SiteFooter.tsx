@@ -57,7 +57,7 @@ export function SiteFooter() {
           </p>
           <ul className="mt-3 space-y-3 text-sm leading-relaxed text-cream/85">
             <li><a href="mailto:cozycreationsbyautumn@gmail.com" className="break-all font-semibold text-cream underline decoration-gold/70 underline-offset-4 hover:decoration-gold focus-visible:outline-gold">cozycreationsbyautumn@gmail.com</a></li>
-            <li>Browse official book covers and sample pages before publication. Titles marked “Coming Soon” are not yet for sale.</li>
+            <li>Shop published books on Amazon and browse official covers and sample pages. Titles marked “Coming Soon” are not yet for sale.</li>
             <li>
               Official artwork and Amazon links appear only once they're real and verified.
             </li>
