@@ -1,20 +1,21 @@
-# Storefront release readiness — November 2026
+# Storefront release readiness — December 10, 2026
 
-## Verified from GitHub
-- PR #13 merged. The catalog points to two official covers and eight owner-uploaded preview images.
-- GitHub build and Cloudflare Workers build for the merged main branch both completed successfully when checked.
-- Book statuses remain `coming-soon`; no Amazon purchase URLs are configured.
-- The owner confirmed the sample galleries display on the live website.
+## Verified as of December 10
+- PR #43 merged into main. GitHub Storefront build check #103 passed, including release validation and Cloudflare Worker packaging.
+- The deployed Shop and Cozy Maintenance pages were observed in a live desktop browser; Shop, return navigation, collection navigation and visible purchase links passed the reported checks. No visible or console errors were reported. The owner confirmed the live iPhone appearance matches. This does not establish a full mobile accessibility or checkout audit.
+- Vehicle Maintenance Logbook and Business Mileage Logbook (standard and compact layouts) are marked available in the catalog. The vehicle paperback and hardcover purchase links and both mileage layout links are configured. A completed Amazon purchase has not been tested.
+- Pip's Cloud Magic Coloring Book and The Missing Rainbow remain coming soon in the catalog. Confirm KDP publication and exact listing URLs before changing either.
+- Cozy Maintenance remains in development; Digital Tools has no downloads available. The contact page links to the business email; delivery has not been independently tested. Newsletter signup remains disabled.
 
 ## Automated release gate
-Run `npm run check:assets` to verify that all catalog image paths exist, are unique, and have valid PNG/WebP signatures. The GitHub pull-request and main-branch build workflow now runs this check before the Vite build.
+Run `npm run check:release` before deploying. This includes asset, purchase-link, experience, type, build, and build-output checks. GitHub CI also runs a Cloudflare packaging dry run; that is not evidence of live deployment. Verify the actual deployed pages after each update.
 
-## Still required before commercial launch
-- Confirm each book's actual KDP publication status and exact Amazon listing URL; then update only the corresponding catalog entry.
-- Confirm Pip sample images match the approved final KDP interior. The four files are owner-uploaded, but the manuscript edition has not been independently established.
-- Perform a fresh interactive browser audit at mobile and desktop widths, including navigation, images, focus, overflow, accessibility and broken links. Previous testing in LAUNCH-READINESS.md predates the uploaded assets and is not a current verification.
-- Choose whether to make the site discoverable. `public/robots.txt` currently uses `Disallow: /`, which discourages indexing. Do not flip it without launch approval.
-- Confirm a working contact method and review privacy copy before enabling a newsletter or collecting personal data.
-- Update footer wording and launch documentation when the storefront changes from preview to public sales.
+## Remaining commercial launch gates
+- Confirm Pip sample images match the approved final KDP interior. Add only owner-approved artwork and verified live listing URLs.
+- Confirm published Amazon product destinations and perform targeted browser checks after changes. Do not place orders.
+- Check mobile navigation, keyboard focus, accessibility and horizontal overflow on affected routes; distinguish owner visual confirmation from automated or interactive test evidence.
+- Confirm the contact mailbox works and review privacy copy before enabling newsletter or collecting personal data.
+- Obtain explicit owner approval before enabling discoverability. Retain `public/robots.txt` disallow and the static noindex rule until then; update associated tests, canonical metadata and sitemap as part of a separately reviewed launch change.
+- Keep unreleased apps and digital products clearly labeled, without speculative prices or purchase/download links.
 
-Do not claim a sale, publication, live-browser pass, or production deployment based solely on a successful CI build.
+No sale, publication, live-browser pass or deployment should be inferred solely from a successful CI build.

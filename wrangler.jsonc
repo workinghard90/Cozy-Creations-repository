@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cozycreationsbyautumn",
   "compatibility_date": "2026-11-03",
+  "previews": {},
   "observability": {
     "enabled": true
   },

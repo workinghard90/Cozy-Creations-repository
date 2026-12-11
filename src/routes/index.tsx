@@ -16,6 +16,8 @@ import {
   collectionHref,
   collectionLinkLabel,
   collections,
+  getMileageLayouts,
+  mileageListingSlug,
   products,
   statusBadgeTone,
 } from "~/data/catalog";
@@ -25,6 +27,8 @@ import { pageMeta } from "~/lib/seo";
 const FEATURED_TITLE = products.find((product) => product.featured);
 const FEATURED_COVER = assetSrc(FEATURED_TITLE?.coverAsset);
 const LOGBOOK = products.find((product) => product.id === "vehicle-maintenance-logbook");
+const MILEAGE_LAYOUTS = getMileageLayouts();
+const HAS_AVAILABLE_MILEAGE = MILEAGE_LAYOUTS?.standard.status === "available" || MILEAGE_LAYOUTS?.compact.status === "available";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -69,12 +73,9 @@ function Home() {
               <SparkleDoodle className="h-4 w-4 text-gold" aria-hidden="true" />
               Explore Pip's Cloud Magic
             </Link>
-            <a
-              href="#collections"
-              className={button("secondary", "lg", "w-full sm:w-auto")}
-            >
-              Browse the Collections
-            </a>
+            <Link to="/shop" className={button("secondary", "lg", "w-full sm:w-auto")}>
+              Explore the Cozy Shop
+            </Link>
           </div>
         </Container>
       </div>
@@ -154,14 +155,25 @@ function Home() {
                 Keep service quotes, completed repairs, parts, and costs together. Preview sample pages from the logbook.
               </p>
               <p className="mt-3 text-sm font-semibold text-ink-soft">120 pages · 40 two-page repair records · 25 notes pages</p>
-              <Link
-                to="/books/$collection/$product"
-                params={{ collection: "logbooks-journals", product: "vehicle-maintenance-logbook" }}
-                className={button("primary", "md", "mt-6 w-full sm:w-auto")}
-              >
-                View the Logbook
-                <span aria-hidden="true">→</span>
-              </Link>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link
+                  to="/books/$collection/$product"
+                  params={{ collection: "logbooks-journals", product: "vehicle-maintenance-logbook" }}
+                  className={button("primary", "md", "w-full sm:w-auto")}
+                >
+                  View the Vehicle Logbook
+                  <span aria-hidden="true">→</span>
+                </Link>
+                {HAS_AVAILABLE_MILEAGE && (
+                  <Link
+                    to="/books/$collection/$product"
+                    params={{ collection: "logbooks-journals", product: mileageListingSlug }}
+                    className={button("secondary", "md", "w-full sm:w-auto")}
+                  >
+                    View the Mileage Logbook
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </Container>
