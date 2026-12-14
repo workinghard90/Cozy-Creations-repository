@@ -23,7 +23,7 @@ export default defineConfig({
       this.emitFile({ type: "asset", fileName: "companion-manifest.json", source: JSON.stringify({
         schemaVersion: 1,
         products: catalog,
-        routes: [...new Set(["/", "/about", "/contact", "/privacy", "/artwork-and-gifts", "/pips-cloud-magic", "/books-and-logbooks",
+        routes: [...new Set(["/", "/about", "/contact", "/privacy", "/artwork-and-gifts", "/pips-cloud-magic", "/books-and-logbooks", "/shop", "/digital-tools", "/apps/",
           ...collections.filter(c => c.id !== "artwork-and-gifts").map(c => `/books/${c.slug}`), ...catalog.map(p => p.path)])],
         assets: [...assets].sort(),
       }, null, 2) + "\n" });

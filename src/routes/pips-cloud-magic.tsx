@@ -1,166 +1,92 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { ArtworkFrame } from "~/components/ArtworkFrame";
-import { CatalogProductCard } from "~/components/CatalogProductCard";
 import { Container } from "~/components/Container";
-import { CloudDoodle, SparkleDoodle, SquiggleDoodle } from "~/components/doodles";
-import { SectionHeading } from "~/components/SectionHeading";
-import { StatusBadge } from "~/components/StatusBadge";
-import {
-  assetSrc,
-  getCollection,
-  pipArtwork,
-  pipHeroArt,
-  productsInCollection,
-} from "~/data/catalog";
+import { CloudDoodle, SparkleDoodle } from "~/components/doodles";
+import { ShelfBook } from "~/components/ShelfBook";
+import { button } from "~/components/buttonStyles";
+import { assetSrc, bookSeries, getCatalogEntry, getCollection, listingProductsInCollection, pipArtwork, pipHeroArt } from "~/data/catalog";
 import { pageMeta } from "~/lib/seo";
 
 export const Route = createFileRoute("/pips-cloud-magic")({
-  head: () =>
-    pageMeta(
-      "Pip's Cloud Magic",
-      "Explore Cloudmeadow Chronicles™ and Cloudmeadow Coloring Adventures™. Follow The Missing Rainbow and Pip’s first coloring book as they approach publication.",
-    ),
+  head: () => pageMeta(
+    "Pip's Cloud Magic",
+    "Read and color your way through Cloudmeadow. Find The Missing Rainbow and Pip’s Cloud Magic Coloring Book on separate shelves.",
+  ),
   component: PipsCloudMagic,
 });
 
-/**
- * The Pip's Cloud Magic titles, pulled from the catalog: the coloring book and
- * the companion storybook (the two Pip's Cloud Magic collection-linked
- * collections). Future Pip titles added to these collections appear here
- * automatically.
- */
-const PIPS_BOOKS = [
-  getCollection("coloring-books"),
-  getCollection("storybooks"),
-].flatMap((collection) =>
-  collection
-    ? productsInCollection(collection.id).map((product) => ({ collection, product }))
-    : [],
-);
+const coloringCover = assetSrc(getCatalogEntry("coloring-books", "pips-cloud-magic-coloring-book")?.product.coverAsset);
+const character = assetSrc(pipHeroArt.asset);
+const gallery = pipArtwork.filter((slot) => {
+  const src = assetSrc(slot.asset);
+  return src && slot.id !== "pip-book-cover" && src !== coloringCover && src !== character;
+});
+const shelfIds = ["storybooks", "coloring-books"] as const;
 
 function PipsCloudMagic() {
   return (
-    <main id="main-content" tabIndex={-1} className="flex-1">
-      {/* Hero — meet Pip */}
-      <div className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-20 -top-16 h-72 w-72 rounded-full bg-lavender/40 blur-3xl" />
-          <div className="absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-gold/25 blur-3xl" />
-        </div>
-        <Container className="relative grid items-center gap-8 py-12 sm:gap-10 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+    <main id="main-content" tabIndex={-1} className="cozy-cloudmeadow flex-1">
+      <section className="cloudmeadow-intro">
+        <Container className="cloudmeadow-hero">
           <div>
-            <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink-soft">
-              <SparkleDoodle className="h-3 w-3 text-gold" aria-hidden="true" />
-              Featured Collection
-            </p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="text-balance font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-                Pip's Cloud Magic
-              </h1>
-              <StatusBadge tone="comingSoon" size="lg" />
-            </div>
-            <p className="mt-5 text-pretty text-base leading-relaxed text-ink/85 sm:text-lg">
-              Pip is a small, fluffy lavender cloud-sprite with a curl of fluff on his head, big
-              expressive eyes, tiny arms, and rosy cheeks. Wherever he floats, a little gentle
-              magic follows.
-            </p>
-            <p className="mt-4 leading-relaxed text-ink/85">
-              His stories celebrate friendship, kindness, and the quiet everyday wonders of his
-              sky-high home — cozy tales made for reading (and coloring!) together.
-            </p>
+            <Link to="/shop" className="demo-back"><span aria-hidden="true">←</span> Shop</Link>
+            <h1 className="cozy-display">Pip’s Cloud Magic</h1>
+            <p>Welcome to Cloudmeadow, where a little cloud-sprite and his friends find magic in small acts of kindness.</p>
+            <nav aria-label="Cloudmeadow shelves" className="cloudmeadow-shelf-nav">
+              <a href="#storybooks">Storybooks <span aria-hidden="true">↓</span></a>
+              <a href="#coloring-books">Coloring Books <span aria-hidden="true">↓</span></a>
+            </nav>
           </div>
-          <ArtworkFrame
-            src={assetSrc(pipHeroArt.asset)}
-            alt={pipHeroArt.alt}
-            ratio="portrait"
-            icon={pipHeroArt.icon}
-            tone="lavender"
-            label={pipHeroArt.label}
-            loading="eager"
-            className="mx-auto w-full max-w-[15rem] sm:max-w-xs lg:max-w-none"
-          />
+          <div className="cloudmeadow-portrait">
+            {character ? (
+              <img src={character} alt={pipHeroArt.alt} decoding="async" className="cloudmeadow-character" />
+            ) : coloringCover ? (
+              <img src={coloringCover} alt="Pip under a rainbow, from the official coloring book cover" width={1256} height={1620} decoding="async" className="cloudmeadow-cover-crop" />
+            ) : <CloudDoodle aria-hidden="true" className="mx-auto mt-12 h-20 w-32 text-lavender-deep" />}
+            <SparkleDoodle aria-hidden="true" className="cloudmeadow-portrait-sparkle" />
+          </div>
         </Container>
-      </div>
-
-      {/* Cloudmeadow */}
-      <Container className="pb-12 sm:pb-16">
-        <div className="relative overflow-hidden rounded-3xl bg-lavender-soft/60 p-6 sm:p-12">
-          <CloudDoodle
-            className="absolute -right-4 -top-4 h-14 w-20 animate-drift text-lavender/60"
-            aria-hidden="true"
-          />
-          <CloudDoodle
-            className="absolute bottom-4 left-6 h-8 w-12 text-lavender/40"
-            aria-hidden="true"
-          />
-          <div className="relative max-w-2xl">
-            <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink-soft">
-              <SparkleDoodle className="h-3 w-3 text-gold" aria-hidden="true" />
-              His Home
-            </p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              Welcome to Cloudmeadow
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink/85">
-              Cloudmeadow is Pip's whimsical world — a soft sky realm of drifting clouds, gentle
-              breezes, and kind-hearted friends. It's a place where small acts of kindness bloom
-              into gentle magic, and every day brings a new little adventure.
-            </p>
-            <SquiggleDoodle className="mt-6 h-4 w-28 text-lavender-deep" aria-hidden="true" />
+      </section>
+      <Container className="cloudmeadow-shelves">
+        {shelfIds.map((id) => {
+          const collection = getCollection(id);
+          const items = listingProductsInCollection(id);
+          const series = bookSeries.find((item) => item.collectionId === id);
+          return collection && (
+            <section key={id} id={id} aria-labelledby={`${id}-heading`} className="cloudmeadow-shelf scroll-mt-20" data-shelf={id}>
+              <div className="cloudmeadow-shelf-heading">
+                <span className="cloudmeadow-shelf-mark" aria-hidden="true"><SparkleDoodle className="size-4" /></span>
+                <div>
+                  <h2 id={`${id}-heading`}>{collection.title}</h2>
+                  {series && <p>{series.title}</p>}
+                </div>
+              </div>
+              <div className="grid gap-4">
+                {items.map((product) => (
+                  <ShelfBook key={product.id} collection={collection} product={product} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </Container>
+      {gallery.length > 0 && (
+        <Container className="pb-10">
+          <h2 className="font-display text-2xl font-semibold">Official artwork</h2>
+          <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {gallery.map((slot) => <ArtworkFrame key={slot.id} src={assetSrc(slot.asset)} alt={slot.alt} label={slot.label} tone="lavender" />)}
           </div>
+        </Container>
+      )}
+      <Container className="pb-12">
+        <div className="border-t border-ink/10 pt-4">
+          <Link to="/contact" className={button("quiet")}>Contact us about Cloudmeadow</Link>
+          <nav aria-label="Follow Wonderfully Enchanted Chaos" className="flex flex-wrap gap-x-5">
+            <a href="https://www.instagram.com/wonderfullyenchantedchaos/" className={button("quiet")}>Instagram</a>
+            <a href="https://www.tiktok.com/@wonderfullyenchanedchaos" className={button("quiet")}>TikTok</a>
+          </nav>
         </div>
-      </Container>
-
-      {/* Books in this collection — separate catalog-driven product cards, each linking to its own detail page */}
-      <Container className="pb-12 sm:pb-16">
-        <SectionHeading
-          eyebrow="In This Collection"
-          title="Books from Cloudmeadow"
-          intro="Discover the first titles in Cloudmeadow’s storybook and coloring series."
-        />
-        {/* Two titles today — a matched pair, centred on wide screens. */}
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:mx-auto lg:max-w-4xl">
-          {PIPS_BOOKS.map(({ collection, product }) => (
-            <CatalogProductCard key={product.id} collection={collection} product={product} />
-          ))}
-        </div>
-      </Container>
-
-      {/* Official-asset gallery */}
-      <Container className="pb-16 sm:pb-24">
-        <SectionHeading
-          eyebrow="Official Artwork"
-          title="A Peek Behind the Clouds"
-          intro="Official cover art, character sheets, and sample pages will be framed here as soon as they're ready — no stand-ins, only the real thing."
-        />
-        {/* Two-up on a phone so the reserved frames read as a gallery of small
-            printed plates rather than four full-width empty boxes. */}
-        <div className="mt-9 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {/* Frames and filenames come from `pipArtwork` in src/data/catalog.ts —
-              each shows the owner's official art once its asset path is set. */}
-          {pipArtwork.map((slot) => (
-            <ArtworkFrame
-              key={slot.id}
-              src={assetSrc(slot.asset)}
-              alt={slot.alt}
-              ratio="portrait"
-              icon={slot.icon}
-              tone="lavender"
-              label={slot.label}
-            />
-          ))}
-        </div>
-        <p className="mt-8 text-center text-sm text-ink-soft">
-          Excited to meet Pip?{" "}
-          <Link
-            to="/contact"
-            className="font-bold text-ink underline decoration-gold underline-offset-4 hover:decoration-ink"
-          >
-            Join the newsletter list
-          </Link>{" "}
-          — it opens soon.
-        </p>
       </Container>
     </main>
   );

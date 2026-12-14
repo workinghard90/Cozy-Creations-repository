@@ -2,91 +2,73 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { CollectionIcon } from "~/components/CollectionIcon";
 import { Container } from "~/components/Container";
-import { StatusBadge } from "~/components/StatusBadge";
-import { button } from "~/components/buttonStyles";
-import { bookCollections, collectionHref } from "~/data/catalog";
+import { ToolkitCard } from "~/components/ToolkitCard";
+import { assetSrc } from "~/data/catalog";
 import { pageMeta } from "~/lib/seo";
 
 export const Route = createFileRoute("/shop")({
-  head: () =>
-    pageMeta("Shop", "Explore books, practical logbooks, and Cozy Maintenance from Cozy Creations by Autumn."),
+  head: () => pageMeta(
+    "The Cozy Shop",
+    "Browse logbooks, digital tools, apps, and the storybooks and coloring books of Cloudmeadow.",
+  ),
   component: ShopPage,
 });
 
-const toolkitUrl = "https://payhip.com/b/yP0NK";
-// Small static preview of the approved cover; publication files remain untouched.
-const toolkitCover = "data:image/webp;base64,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";
-
-const cardClass = "flex flex-col items-start rounded-3xl border border-ink/10 bg-white p-6 shadow-soft";
-const labelClass = "text-xs font-bold uppercase tracking-[0.2em] text-red-deep";
+const destinations = [
+  {
+    id: "logbooks", title: "Logbooks", description: "Printed books for repairs, mileage, and everyday records.",
+    to: "/books/logbooks-journals", icon: "book",
+    cover: assetSrc("/covers/vehicle-maintenance-logbook-144.webp"),
+  },
+  {
+    id: "digital-tools", title: "Digital Tools", description: "Printable and fillable forms for everyday work.",
+    to: "/digital-tools", icon: "sparkle",
+  },
+  {
+    id: "apps", title: "Apps", description: "Cozy tools in development for your phone.",
+    to: "/apps", icon: "wrench",
+  },
+  {
+    id: "cloudmeadow", title: "Storybooks & Coloring", description: "Visit Pip and find both shelves in Cloudmeadow.",
+    to: "/pips-cloud-magic", icon: "cloud",
+    cover: assetSrc("/covers/pips-cloud-magic-coloring-book-144.webp"),
+  },
+] as const;
 
 function ShopPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="flex-1">
-      <section className="border-b border-ink/10 bg-gold-soft/40">
-        <Container className="py-12 sm:py-16">
-          <p className={labelClass}>Cozy Creations by Autumn™</p>
-          <h1 className="mt-3 font-display text-5xl font-semibold sm:text-6xl">The Cozy Shop</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Stories to get lost in, logbooks to write in, and practical tools for keeping track of everyday life.
-          </p>
+    <main id="main-content" tabIndex={-1} className="cozy-landing flex-1">
+      <section className="cozy-shop-hero shop-entry-surface">
+        <Container>
+          <h1 className="cozy-display">The Cozy Shop</h1>
+          <p>A little magic for storytime. A little order for everyday life.</p>
         </Container>
       </section>
-
-      <Container className="grid gap-5 py-9 sm:grid-cols-2 lg:grid-cols-3 lg:py-12">
-        <section className={cardClass} aria-labelledby="shop-books">
-          <span className="rounded-2xl bg-gold-soft p-3 text-ink"><CollectionIcon icon="book" /></span>
-          <h2 id="shop-books" className="mt-4 font-display text-2xl font-semibold">Books &amp; Logbooks</h2>
-          <p className="mt-2 leading-relaxed text-ink-soft">
-            Browse sample pages and compare editions. Published titles are available through Amazon.
-          </p>
-          <ul className="mt-3 w-full divide-y divide-ink/10">
-            {bookCollections.map((collection) => (
-              <li key={collection.id}>
-                <Link to={collectionHref(collection)} className="flex min-h-11 items-center justify-between gap-3 rounded-sm text-sm font-bold underline decoration-gold underline-offset-4 hover:text-red-deep">
-                  {collection.title}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
+      <Container className="py-5 sm:py-10">
+        <nav aria-label="Shop collections">
+          <ul className="cozy-directory">
+            {destinations.map((item) => {
+              const cover = "cover" in item ? item.cover : undefined;
+              return (
+                <li id={item.id} key={item.id} className="scroll-mt-20">
+                  <Link to={item.to} className="cozy-directory-card shop-hover-card" data-destination={item.id}>
+                    <span className="cozy-directory-art" aria-hidden="true">
+                      {cover ? (
+                        <img src={cover} alt="" width={60} height={78} decoding="async" />
+                      ) : <CollectionIcon icon={item.icon} />}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="cozy-directory-title">{item.title}</span>
+                      <span className="cozy-directory-description">{item.description}</span>
+                    </span>
+                    <span className="cozy-directory-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-        </section>
-        <section className={cardClass} aria-labelledby="shop-apps">
-          <span className="rounded-2xl bg-red-soft p-3 text-ink"><CollectionIcon icon="wrench" /></span>
-          <h2 id="shop-apps" className="mt-4 font-display text-2xl font-semibold">Apps</h2>
-          <StatusBadge tone="studio" label="In development" className="mt-3" />
-          <p className="mt-3 font-bold">Cozy Maintenance</p>
-          <p className="mt-1 mb-5 leading-relaxed text-ink-soft">
-            Keep jobs, reminders, and maintenance records together instead of piecing them together from notes and photos.
-          </p>
-          <Link to="/apps/cozy-maintenance" className={button("secondary", "md", "mt-auto")}>
-            Explore Cozy Maintenance
-          </Link>
-        </section>
-        <section className={cardClass} aria-labelledby="shop-tools">
-          <span className="rounded-2xl bg-gold-soft p-3 text-ink"><CollectionIcon icon="sparkle" /></span>
-          <h2 id="shop-tools" className="mt-4 font-display text-2xl font-semibold">Digital Tools</h2>
-          <article className="mt-3 flex w-full flex-1 flex-col items-start" aria-labelledby="toolkit-title">
-            <img
-              src={toolkitCover}
-              width={360}
-              height={360}
-              loading="lazy"
-              decoding="async"
-              alt=""
-              className="mb-3 h-auto max-w-full rounded-xl border border-ink/10"
-            />
-            <h3 id="toolkit-title" className="font-display text-xl font-semibold">Maintenance &amp; Turnover Toolkit</h3>
-            <p className="mt-2 leading-relaxed text-ink-soft">
-              Five reusable maintenance forms, from the first walkthrough to the final handoff.
-            </p>
-            <p className="mt-2 text-sm text-ink-soft">Printable and fillable PDFs · US Letter and A4</p>
-            <p className="mt-3 mb-4 font-bold">$14.99</p>
-            <a href={toolkitUrl} className={button("secondary", "md", "mt-auto min-h-11")}>
-              View on Payhip<span className="sr-only">: Maintenance &amp; Turnover Toolkit</span>
-            </a>
-          </article>
-        </section>
+        </nav>
+        <div className="mt-6 sm:mt-9"><ToolkitCard /></div>
       </Container>
     </main>
   );

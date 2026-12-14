@@ -16,6 +16,8 @@ import { Route as BooksAndLogbooksRouteImport } from './routes/books-and-logbook
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PipsCloudMagicRouteImport } from './routes/pips-cloud-magic'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as DigitalToolsRouteImport } from './routes/digital-tools'
+import { Route as AppsIndexRouteImport } from './routes/apps/index'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as AppsCozyMaintenanceRouteImport } from './routes/apps/cozy-maintenance'
 import { Route as BooksColoringBooksRouteImport } from './routes/books/coloring-books'
@@ -59,6 +61,16 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DigitalToolsRoute = DigitalToolsRouteImport.update({
+  id: '/digital-tools',
+  path: '/digital-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsIndexRoute = AppsIndexRouteImport.update({
+  id: '/apps/',
+  path: '/apps/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -96,6 +108,8 @@ const BooksCollectionProductRoute = BooksCollectionProductRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/apps/': typeof AppsIndexRoute
+  '/digital-tools': typeof DigitalToolsRoute
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/artwork-and-gifts': typeof ArtworkAndGiftsRoute
@@ -112,6 +126,8 @@ export interface FileRoutesByFullPath {
   '/books/$collection/$product': typeof BooksCollectionProductRoute
 }
 export interface FileRoutesByTo {
+  '/apps': typeof AppsIndexRoute
+  '/digital-tools': typeof DigitalToolsRoute
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/artwork-and-gifts': typeof ArtworkAndGiftsRoute
@@ -128,6 +144,8 @@ export interface FileRoutesByTo {
   '/books/$collection/$product': typeof BooksCollectionProductRoute
 }
 export interface FileRoutesById {
+  '/apps/': typeof AppsIndexRoute
+  '/digital-tools': typeof DigitalToolsRoute
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
@@ -147,6 +165,8 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/apps/'
+    | '/digital-tools'
     | '/'
     | '/about'
     | '/artwork-and-gifts'
@@ -163,6 +183,8 @@ export interface FileRouteTypes {
     | '/books/$collection/$product'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/apps'
+    | '/digital-tools'
     | '/'
     | '/about'
     | '/artwork-and-gifts'
@@ -178,6 +200,8 @@ export interface FileRouteTypes {
     | '/books/storybooks'
     | '/books/$collection/$product'
   id:
+    | '/apps/'
+    | '/digital-tools'
     | '__root__'
     | '/'
     | '/about'
@@ -196,6 +220,8 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AppsIndexRoute: typeof AppsIndexRoute
+  DigitalToolsRoute: typeof DigitalToolsRoute
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ArtworkAndGiftsRoute: typeof ArtworkAndGiftsRoute
@@ -214,6 +240,20 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/apps/': {
+      id: '/apps/'
+      path: '/apps'
+      fullPath: '/apps/'
+      preLoaderRoute: typeof AppsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digital-tools': {
+      id: '/digital-tools'
+      path: '/digital-tools'
+      fullPath: '/digital-tools'
+      preLoaderRoute: typeof DigitalToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -316,6 +356,8 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  AppsIndexRoute: AppsIndexRoute,
+  DigitalToolsRoute: DigitalToolsRoute,
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ArtworkAndGiftsRoute: ArtworkAndGiftsRoute,

@@ -1,0 +1,645 @@
+.cozy-landing {
+  --cozy-ivory: var(--color-cream);
+  --cozy-charcoal: var(--color-ink);
+  --cozy-accent: #6d512b;
+  --cozy-border: #e2d6c5;
+  color: var(--cozy-charcoal);
+  background: var(--cozy-ivory);
+}
+
+.cozy-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 7vw + 0.6rem, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.cozy-home-hero {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--cozy-border);
+  border-radius: 1.875rem;
+  background: linear-gradient(135deg, #fffdf8 10%, #f7f1e7 57%, #ecdfca);
+}
+
+.cozy-home-copy {
+  padding: 1.6rem 1.25rem 0;
+}
+
+.cozy-home-copy em {
+  color: var(--cozy-accent);
+  font-weight: 500;
+}
+
+.cozy-home-copy p,
+.cozy-shop-hero p {
+  max-width: 28rem;
+  margin-top: 0.75rem;
+  color: var(--color-ink-soft);
+  line-height: 1.5;
+}
+
+.cozy-primary-button {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 0.85rem;
+  background: var(--color-ink);
+  color: #fffaf5;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.cozy-primary-button:hover {
+  background: var(--color-ink-deep);
+}
+
+.cozy-cover-display {
+  position: relative;
+  min-height: 11.6rem;
+  isolation: isolate;
+}
+
+.cozy-cover-arch {
+  position: absolute;
+  inset: 11% 17% 0;
+  border: 1px solid #ddc9a8;
+  border-radius: 52% 52% 0 0 / 72% 72% 0 0;
+  background: linear-gradient(145deg, #ede1ce, #fcf4e5);
+}
+
+.cozy-cover-display img {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: auto;
+  height: 69%;
+  border-radius: 0.28rem;
+  box-shadow: 0 12px 18px -8px #3b2c2380;
+  object-fit: contain;
+}
+
+.cozy-cover-display .cozy-cover-vehicle {
+  transform: translateX(-87%) rotate(-13deg);
+}
+
+.cozy-cover-display .cozy-cover-pip {
+  height: 75%;
+  transform: translateX(-13%) rotate(9deg);
+}
+
+.cozy-home-paths {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+}
+
+.cozy-path {
+  display: flex;
+  min-height: 5.15rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cozy-border);
+  border-radius: 1.1rem;
+}
+
+.cozy-path-practical {
+  background: #f6efe1;
+}
+
+.cozy-path-pip {
+  background: #faf5eb;
+}
+
+.cozy-path h2,
+.cozy-directory-title {
+  display: block;
+  color: var(--cozy-charcoal);
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.cozy-path p,
+.cozy-directory-description {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--color-ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.32;
+}
+
+.cozy-path > span,
+.cozy-directory-arrow {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid #6d512b44;
+  border-radius: 50%;
+  color: var(--cozy-accent);
+  font-size: 1.05rem;
+}
+
+.cozy-path:hover,
+.cozy-directory-card:hover {
+  border-color: #b08d57;
+}
+
+.cozy-shop-hero {
+  padding-block: 2.2rem 1.75rem;
+  border-bottom: 1px solid var(--cozy-border);
+}
+
+.cozy-shop-hero p {
+  font-size: 1.02rem;
+}
+
+.cozy-directory {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.cozy-directory-card {
+  display: grid;
+  min-height: 5.65rem;
+  grid-template-columns: 3.65rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--cozy-border);
+  border-radius: 1.15rem;
+  background: #fffdf9;
+}
+
+.cozy-directory-art {
+  display: grid;
+  height: 4.2rem;
+  place-items: center;
+  padding: 0.28rem;
+  border-radius: 0.72rem;
+  background: #f3eadc;
+  color: var(--cozy-accent);
+}
+
+.cozy-directory-card[data-destination="digital-tools"] .cozy-directory-art {
+  background: #f7edd8;
+}
+
+.cozy-directory-card[data-destination="apps"] .cozy-directory-art {
+  background: #f2e9dc;
+}
+
+.cozy-directory-card[data-destination="cloudmeadow"] .cozy-directory-art {
+  background: #f5eee1;
+}
+
+.cozy-directory-art img {
+  width: auto;
+  height: 100%;
+  max-height: 3.55rem;
+  border-radius: 0.2rem;
+  object-fit: contain;
+  box-shadow: 0 3px 6px #3f302145;
+}
+
+.demo-back {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.42rem;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 0.24em;
+}
+
+.practical-intro {
+  background: linear-gradient(120deg, var(--color-gold-soft), var(--color-cream) 68%, var(--color-red-soft));
+  border-bottom: 1px solid rgb(47 43 40 / 0.1);
+}
+
+.cozy-shelf-book,
+.workbench-card {
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid rgb(47 43 40 / 0.12);
+  border-radius: 1.45rem;
+  background: #fffdfa;
+  box-shadow: var(--shadow-soft);
+}
+
+.cozy-shelf-book {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.cozy-shelf-cover {
+  display: block;
+  width: 100%;
+  border-radius: 0.7rem;
+  background: var(--color-cream);
+}
+
+.cozy-shelf-placeholder {
+  display: grid;
+  aspect-ratio: 3 / 4;
+  align-content: center;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem;
+  background: linear-gradient(155deg, var(--color-lavender-soft), #f9efd6);
+  color: #57405e;
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.cozy-shelf-info {
+  align-self: center;
+}
+
+.cozy-shelf-info h3 {
+  margin-top: 0.45rem;
+  font: 600 clamp(1.38rem, 4.5vw + 0.2rem, 1.85rem) / 1.05 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.cozy-shelf-detail {
+  grid-column: 1 / -1;
+  color: var(--color-ink-soft);
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+.cozy-shelf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.cozy-shelf-actions > a,
+.cozy-shelf-actions > button {
+  padding-inline: 0.95rem;
+}
+
+.workbench-card {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.workbench-icon {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--color-gold-soft);
+  color: var(--color-red-deep);
+}
+
+.cozy-cloudmeadow {
+  --cloud-ink: #382642;
+  --cloud-line: #e6d7eb;
+  --cloud-butter: #f7eac3;
+  color: var(--cloud-ink);
+  background: #fcf8f0;
+}
+
+.cloudmeadow-intro {
+  border-bottom: 1px solid var(--cloud-line);
+  background: linear-gradient(140deg, #fdf8eb 3%, #f2e6f5 66%, #eae0ef);
+}
+
+.cloudmeadow-hero {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  padding-top: 0.65rem;
+  padding-bottom: 1.25rem;
+}
+
+.cloudmeadow-hero p {
+  max-width: 31rem;
+  margin-top: 0.7rem;
+  color: #5d4f63;
+  line-height: 1.5;
+}
+
+.cloudmeadow-shelf-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.cloudmeadow-shelf-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #d9c5e2;
+  border-radius: 0.9rem;
+  background: #fcf6ff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.cloudmeadow-shelf-nav a:hover {
+  background: #e8d9ef;
+}
+
+.cloudmeadow-portrait {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  min-height: clamp(9rem, 43vw, 12rem);
+  border: 1px solid #e1d0e2;
+  border-radius: 45% 45% 1rem 1rem / 27% 27% 1rem 1rem;
+  background: #fcf6e8;
+}
+
+.cloudmeadow-cover-crop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -53%);
+}
+
+.cloudmeadow-character {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cloudmeadow-portrait-sparkle {
+  position: absolute;
+  top: 17%;
+  right: 10%;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: #99783d;
+}
+
+.cloudmeadow-shelves {
+  display: grid;
+  align-items: start;
+  gap: 0.95rem;
+  padding-top: 1.2rem;
+  padding-bottom: 1.8rem;
+}
+
+.cloudmeadow-shelf {
+  padding: 0.8rem;
+  border: 1px solid var(--cloud-line);
+  border-radius: 1.45rem;
+  background: #f3e9f5;
+}
+
+.cloudmeadow-shelf[data-shelf="coloring-books"] {
+  background: #faf0d9;
+}
+
+.cloudmeadow-shelf-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  margin: 0.2rem 0.1rem 0.8rem;
+}
+
+.cloudmeadow-shelf-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cloud-butter);
+  color: #775b31;
+}
+
+.cloudmeadow-shelf[data-shelf="coloring-books"] .cloudmeadow-shelf-mark {
+  background: #eadcee;
+  color: #765680;
+}
+
+.cloudmeadow-shelf-heading h2 {
+  font: 600 1.7rem / 1.05 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.cloudmeadow-shelf-heading p {
+  margin-top: 0.18rem;
+  color: #665569;
+  font-size: 0.8rem;
+}
+
+.cloudmeadow-shelf .cozy-shelf-book {
+  box-shadow: none;
+}
+
+html:has(.vehicle-preview[open]) {
+  overflow: hidden;
+}
+
+.vehicle-preview {
+  width: min(calc(100% - 1.5rem), 35rem);
+  max-height: 95dvh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(47 43 40 / 0.2);
+  border-radius: 1.35rem;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-lift);
+}
+
+.vehicle-preview::backdrop {
+  background: rgb(35 24 28 / 0.7);
+}
+
+.vehicle-preview-panel {
+  padding: 0.9rem;
+}
+
+.vehicle-preview-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vehicle-preview-header h2 {
+  font: 600 1.85rem / 1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.vehicle-preview-header p {
+  margin-top: 0.3rem;
+  color: var(--color-ink-soft);
+  font-size: 0.875rem;
+}
+
+.vehicle-preview-label {
+  margin-block: 0.7rem 0.4rem;
+  color: var(--color-red-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.vehicle-quote-sheet {
+  width: min(100%, max(12rem, calc((95dvh - 10.5rem) * 0.6667)), 26rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgb(47 43 40 / 0.15);
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.vehicle-quote-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vehicle-filled-example {
+  position: relative;
+  container-type: inline-size;
+}
+
+.vehicle-filled-example span {
+  position: absolute;
+  color: #253761;
+  font-size: clamp(0.5rem, 3cqw, 0.875rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+@media (width < 40rem) {
+  .cozy-path p,
+  .cozy-directory-description {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .cozy-shelf-info > span {
+    font-size: 0.8125rem;
+  }
+
+  .cozy-shelf-placeholder {
+    font-size: 0.75rem;
+  }
+
+  .cloudmeadow-shelf-heading p,
+  .vehicle-preview-label {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .cozy-home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+  }
+
+  .cozy-home-copy {
+    padding: clamp(2rem, 5vw, 5rem);
+    padding-right: 0;
+  }
+
+  .cozy-cover-display {
+    min-height: clamp(17rem, 34vw, 27rem);
+  }
+
+  .cozy-home-paths,
+  .cozy-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cozy-path {
+    min-height: 6.25rem;
+    padding: 1rem 1.35rem;
+  }
+
+  .cozy-shop-hero {
+    padding-block: 3.5rem 3.25rem;
+  }
+
+  .cozy-directory-card {
+    min-height: 7.5rem;
+    grid-template-columns: 5rem minmax(0, 1fr) 2rem;
+    padding: 0.85rem;
+  }
+
+  .cozy-directory-art {
+    height: 5.5rem;
+  }
+
+  .cozy-directory-art img {
+    max-height: 4.75rem;
+  }
+
+  .cozy-shelf-book {
+    grid-template-columns: clamp(6rem, 14vw, 8.5rem) minmax(0, 1fr);
+    row-gap: 0.55rem;
+    padding: 1.2rem;
+  }
+
+  .cozy-shelf-info {
+    align-self: start;
+  }
+
+  .cozy-shelf-cover {
+    grid-row: span 2;
+  }
+
+  .cozy-shelf-detail {
+    grid-column: 2;
+  }
+
+  .cloudmeadow-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(1rem, 4vw, 4rem);
+    padding-block: 1.7rem 2.25rem;
+  }
+
+  .cloudmeadow-portrait {
+    min-height: clamp(12rem, 24vw, 19.5rem);
+  }
+
+  .vehicle-preview-panel {
+    padding: 1.15rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cloudmeadow-shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+}
