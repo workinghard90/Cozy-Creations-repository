@@ -14,9 +14,13 @@ for (const block of blocks) {
   if (status === "available" && !amazonUrl) problems.push(id + " marked available without Amazon URL");
   if (amazonUrl && !/^https:\/\/(www\.)?amazon\.[a-z.]+\//.test(amazonUrl)) problems.push(id + " has invalid Amazon domain");
 }
+const shop = readFileSync("src/routes/shop.tsx", "utf8");
+const toolkitUrl = shop.match(/^const toolkitUrl = "([^"]+)";$/m)?.[1];
+if (toolkitUrl !== "https://payhip.com/b/yP0NK") problems.push("Toolkit must use its approved Payhip listing URL");
+if (!shop.includes("<a href={toolkitUrl}")) problems.push("Toolkit CTA must use the dedicated Payhip URL");
 if (problems.length) {
   problems.forEach((message) => console.error("FAIL:", message));
   process.exitCode = 1;
 } else {
-  console.log("PASS: purchase links remain gated by publication status and valid listing URLs");
+  console.log("PASS: Amazon purchase guards and the dedicated Toolkit Payhip link are valid");
 }
