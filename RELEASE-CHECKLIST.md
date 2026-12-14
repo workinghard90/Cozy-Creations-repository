@@ -5,7 +5,7 @@
 - The deployed Shop and Cozy Maintenance pages were observed in a live desktop browser; Shop, return navigation, collection navigation and visible purchase links passed the reported checks. No visible or console errors were reported. The owner confirmed the live iPhone appearance matches. This does not establish a full mobile accessibility or checkout audit.
 - Vehicle Maintenance Logbook and Business Mileage Logbook (standard and compact layouts) are marked available in the catalog. The vehicle paperback and hardcover purchase links and both mileage layout links are configured. A completed Amazon purchase has not been tested.
 - Pip's Cloud Magic Coloring Book and The Missing Rainbow remain coming soon in the catalog. Confirm KDP publication and exact listing URLs before changing either.
-- Cozy Maintenance remains in development; Digital Tools has no downloads available. The contact page links to the business email; delivery has not been independently tested. Newsletter signup remains disabled.
+- Cozy Maintenance remains in development. Digital Tools lists the $14.99 Maintenance & Turnover Toolkit and links to its Payhip listing. Verify buyer access separately from the local link check. The contact page links to the business email; delivery has not been independently tested. Newsletter signup remains disabled.
 
 ## Automated release gate
 Run `npm run check:release` before deploying. This includes asset, purchase-link, experience, type, build, and build-output checks. GitHub CI also runs a Cloudflare packaging dry run; that is not evidence of live deployment. Verify the actual deployed pages after each update.
