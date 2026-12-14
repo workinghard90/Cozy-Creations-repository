@@ -1,17 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-import { CollectionPageBody } from "~/components/CollectionPageBody";
-import { pageMeta } from "~/lib/seo";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/books/storybooks")({
-  head: () =>
-    pageMeta(
-      "Storybooks",
-      "Explore Cloudmeadow Chronicles™ from Cozy Creations by Autumn™. Its first storybook, The Missing Rainbow, is awaiting its physical proof.",
-    ),
-  component: StorybooksPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/pips-cloud-magic", hash: "storybooks" });
+  },
 });
-
-function StorybooksPage() {
-  return <CollectionPageBody collectionId="storybooks" />;
-}

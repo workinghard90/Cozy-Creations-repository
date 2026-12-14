@@ -5,8 +5,8 @@ import { BrandedNotFound } from "~/components/BrandedNotFound";
 import { Container } from "~/components/Container";
 import { CartDoodle, SparkleDoodle } from "~/components/doodles";
 import { button } from "~/components/buttonStyles";
-import { ReservedAmazonButton } from "~/components/ReservedAmazonButton";
 import { StatusBadge } from "~/components/StatusBadge";
+import { VehicleSamplePreview } from "~/components/VehicleSamplePreview";
 import { COLLECTION_ACCENTS } from "~/components/collectionStyles";
 import { assetSrc, collectionHref, getCatalogEntry, getMileageLayouts, mileageListingSlug, statusBadgeTone } from "~/data/catalog";
 import type { CatalogProduct } from "~/data/catalog";
@@ -65,34 +65,32 @@ function ProductDetailPage() {
   const purchaseUrl = product.status === "available" ? product.amazonUrl : undefined;
 
   const prioritizePurchase = product.id === "vehicle-maintenance-logbook" && Boolean(purchaseUrl);
-  const purchaseActions = (
+  const quoteSample = product.id === "vehicle-maintenance-logbook"
+    ? product.sampleAssets?.find((sample) => sample.src.endsWith("/quote.webp")) : undefined;
+  const purchaseActions = purchaseUrl && (
     <div className={prioritizePurchase ? "mt-4" : "mt-8"}>
-      {purchaseUrl ? (
-        <div className={prioritizePurchase ? "flex flex-col gap-2 sm:flex-row sm:flex-wrap" : "flex flex-wrap gap-3"}>
+      <div className={prioritizePurchase ? "flex flex-col gap-2 sm:flex-row sm:flex-wrap" : "flex flex-wrap gap-3"}>
+        <a
+          href={purchaseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={button("primary", prioritizePurchase ? "md" : "lg", "text-center")}
+        >
+          <CartDoodle className="h-5 w-5 shrink-0" aria-hidden="true" />
+          {product.amazonLabel ?? "Buy on Amazon"}
+        </a>
+        {product.hardcover && (
           <a
-            href={purchaseUrl}
+            href={`https://www.amazon.com/dp/${product.hardcover.asin}`}
             target="_blank"
             rel="noopener noreferrer"
             className={button("primary", prioritizePurchase ? "md" : "lg", "text-center")}
           >
             <CartDoodle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            {product.amazonLabel ?? "Buy on Amazon"}
+            {product.hardcover.label}
           </a>
-          {product.hardcover && (
-            <a
-              href={`https://www.amazon.com/dp/${product.hardcover.asin}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={button("primary", prioritizePurchase ? "md" : "lg", "text-center")}
-            >
-              <CartDoodle className="h-5 w-5 shrink-0" aria-hidden="true" />
-              {product.hardcover.label}
-            </a>
-          )}
-        </div>
-      ) : (
-        <ReservedAmazonButton note="Amazon link coming soon" />
-      )}
+        )}
+      </div>
     </div>
   );
 
@@ -160,7 +158,8 @@ function ProductDetailPage() {
 
             {!prioritizePurchase && purchaseActions}
 
-            <div className="mt-8">
+            <div className="mt-6 flex flex-wrap gap-2">
+              {quoteSample && <VehicleSamplePreview sample={quoteSample.src} />}
               <Link
                 to={collectionHref(collection)}
                 className={button("secondary", "md")}
@@ -251,7 +250,7 @@ function MileageLayoutDetail({ standard, compact }: { standard: CatalogProduct; 
                     <a href={purchaseUrl} target="_blank" rel="noopener noreferrer" className={button("primary", "md", "mt-4 w-full text-center sm:w-auto")}>
                       {item.amazonLabel}
                     </a>
-                  ) : <ReservedAmazonButton note="Amazon link coming soon" />}
+                  ) : null}
                   {sample ? (
                     <figure className="mt-5 rounded-xl border border-ink/10 bg-white p-3">
                       <img src={assetSrc(sample.src)} alt={sample.alt} width={960} height={1440} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-xs" />

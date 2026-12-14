@@ -201,7 +201,7 @@ export const products: CatalogProduct[] = [
       { src: "/samples/pips-cloud-magic-coloring-book/Pip_27.png", caption: "Coloring page preview 3", alt: "Third selected Pip's Cloud Magic coloring page preview" },
       { src: "/samples/pips-cloud-magic-coloring-book/Pip_36.png", caption: "Coloring page preview 4", alt: "Fourth selected Pip's Cloud Magic coloring page preview" },
     ],
-    coverAsset: "/covers/pips-cloud-magic-coloring-book.png",
+    coverAsset: "/covers/pips-cloud-magic-coloring-book.webp",
     // amazonUrl: set ONLY once a verified Amazon listing URL exists — never before.
   },
   {
@@ -235,7 +235,7 @@ export const products: CatalogProduct[] = [
       { src: "/samples/vehicle-maintenance-logbook/service-index.webp", caption: "Service index", alt: "Sample service index from Vehicle Maintenance Logbook" },
       { src: "/samples/vehicle-maintenance-logbook/notes.webp", caption: "Notes page", alt: "Sample lined notes page from Vehicle Maintenance Logbook" },
     ],
-    coverAsset: "/covers/vehicle-maintenance-logbook.png",
+    coverAsset: "/covers/vehicle-maintenance-logbook.webp",
     amazonUrl: "https://www.amazon.com/dp/B0HQZHSDP3",
     amazonLabel: "Buy paperback on Amazon · $9.99",
     hardcover: { asin: "B0HS1VXQJZ", label: "Buy hardcover on Amazon · $15.99" },

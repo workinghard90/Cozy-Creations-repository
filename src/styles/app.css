@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./storefront-demo.css";
 
 /*
  * Cozy Creations by Autumn™ design system
@@ -99,6 +100,32 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Cozy Shop: subtle depth without idle motion or larger tap targets moving on touch. */
+.shop-entry-surface {
+  background:
+    radial-gradient(ellipse at 92% 20%, rgb(237 223 195 / 0.62), transparent 52%),
+    radial-gradient(ellipse at 8% 32%, rgb(252 238 215 / 0.5), transparent 54%),
+    linear-gradient(180deg, #faf3e7 0%, var(--color-cream) 100%);
+}
+
+.shop-hover-card {
+  box-shadow: 0 14px 30px -23px rgb(78 59 39 / 0.43), 0 8px 15px -13px rgb(81 57 42 / 0.24);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shop-hover-card {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+  }
+
+  /* Touch devices keep a steady layout; desktop cards lift only while hovered. */
+  @media (hover: hover) and (pointer: fine) {
+    .shop-hover-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 33px -22px rgb(78 59 39 / 0.48), 0 8px 17px -14px rgb(81 57 42 / 0.3);
     }
   }
 }
