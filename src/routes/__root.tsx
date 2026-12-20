@@ -3,6 +3,7 @@ import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { BrandedNotFound } from "~/components/BrandedNotFound";
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
+import { CompanionChat } from "~/components/CompanionChat";
 
 import appCss from "~/styles/app.css?url";
 
@@ -60,6 +61,7 @@ function RootComponent() {
       <SiteHeader />
       <Outlet />
       <SiteFooter />
+      <CompanionChat />
     </div>
   );
 }

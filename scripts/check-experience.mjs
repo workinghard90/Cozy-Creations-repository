@@ -9,7 +9,8 @@ const checks = [
   ["src/components/ArtworkFrame.tsx", /loading=\{loading\}/, "Artwork loading strategy"],
   ["src/styles/app.css", /prefers-reduced-motion:\s*reduce/, "Reduced-motion support"],
   ["src/routes/__root.tsx", /display=swap/, "Non-blocking web font display"],
-  ["index.html", /<meta name="robots" content="noindex, nofollow"/, "Prelaunch static noindex"],
+  ["index.html", /<meta name="robots" content="index, follow"/, "Indexable robots meta"],
+  ["src/components/CompanionChat.tsx", /companion-manifest\.json/, "Companion chat watches site manifest"],
   ["index.html", /property="og:site_name"/, "Static social sharing fallback"],
   ["src/routes/books/$collection/$product.tsx", /width: 2550, height: 3300/, "Verified Pip preview image dimensions"],
 ];

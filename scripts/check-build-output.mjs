@@ -21,9 +21,11 @@ if (!existsSync(assetDir) || !statSync(assetDir).isDirectory()) {
   if (!assets.some((name) => name.endsWith(".css"))) failures.push("No generated CSS bundle");
 }
 if (!existsSync(join(root, "robots.txt"))) failures.push("Missing robots.txt");
-else if (!readFileSync(join(root, "robots.txt"), "utf8").includes("Disallow: /")) {
-  failures.push("Prelaunch robots.txt must continue to disallow indexing");
+else if (!readFileSync(join(root, "robots.txt"), "utf8").includes("Allow: /")) {
+  failures.push("robots.txt must allow indexing (owner approved discoverability 2026-12-19)");
 }
+if (existsSync(htmlPath) && readFileSync(htmlPath, "utf8").includes("noindex")) failures.push("index.html must not contain noindex");
+if (!existsSync(join(root, "sitemap.xml"))) failures.push("Missing sitemap.xml");
 for (const file of ["covers/pips-cloud-magic-coloring-book.png", "covers/vehicle-maintenance-logbook.png"]) {
   if (!existsSync(join(root, file))) failures.push("Missing deployed cover: " + file);
 }
@@ -44,5 +46,5 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL:", failure);
   process.exitCode = 1;
 } else {
-  console.log("PASS: generated storefront, assets, covers, and prelaunch indexing guard verified");
+  console.log("PASS: generated storefront, assets, covers, and indexing + sitemap verified");
 }
