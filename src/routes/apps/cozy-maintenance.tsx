@@ -8,8 +8,8 @@ import { pageMeta } from "~/lib/seo";
 
 export const Route = createFileRoute("/apps/cozy-maintenance")({
   head: () =>
-    pageMeta("Cozy Maintenance", "Meet the Cozy Maintenance app for keeping track of maintenance jobs, costs, and reminders. In development."),
-  component: CozyMaintenancePage,
+    pageMeta("ReadyToTurn", "ReadyToTurn is live: property maintenance and turnover records for iPhone, Android, and desktop browser. $19.99 one-time, no subscription."),
+  component: ReadyToTurnPage,
 });
 
 const features = [
@@ -18,7 +18,7 @@ const features = [
   { title: "Keep a record to share", description: "Export a job as a PDF when you need a copy outside the app." },
 ] as const;
 
-function CozyMaintenancePage() {
+function ReadyToTurnPage() {
   return (
     <main id="main-content" tabIndex={-1} className="flex-1">
       <section className="practical-intro">
@@ -26,12 +26,13 @@ function CozyMaintenancePage() {
           <div className="flex flex-wrap gap-x-4"><Link to="/shop" className="demo-back"><span aria-hidden="true">←</span> Shop</Link><Link to="/apps" className="demo-back">All apps <span aria-hidden="true">→</span></Link></div>
           <div className="mt-2 grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-12">
             <div>
-              <StatusBadge tone="studio" label="In development" />
-              <h1 className="cozy-display mt-3">Cozy Maintenance</h1>
+              <StatusBadge tone="published" label="Available now" />
+              <h1 className="cozy-display mt-3">ReadyToTurn</h1>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-                Know what you fixed, what it cost, and what’s due next. A digital companion to the maintenance logbooks for when you’d rather keep that history on your phone.
+                Know what you fixed, what it cost, and what’s due next. Property maintenance and turnover records — jobs, checklists, photos, and parts together on iPhone, Android, or desktop browser.
               </p>
-              <p className="mt-4 font-bold text-ink">The app isn’t available to purchase or download yet.</p>
+              <p className="mt-4 font-bold text-ink">$19.99 one-time, no subscription. Your records stay on your device.</p>
+              <div className="mt-4 flex flex-wrap gap-3"><a href="https://payhip.com/b/3J4zV" className={button("primary", "md")}>Get ReadyToTurn on Payhip</a><Link to="/start-here/$product" params={{ product: "readytoturn" }} className={button("secondary", "md")}>Start Here</Link></div>
             </div>
             <div aria-hidden="true" className="hidden h-32 w-32 place-items-center rounded-3xl border border-ink/10 bg-gold-soft text-red-deep shadow-soft sm:grid lg:h-40 lg:w-40">
               <CollectionIcon icon="wrench" className="h-16 w-16" />

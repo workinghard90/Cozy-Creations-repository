@@ -25,7 +25,7 @@ const destinations = [
     to: "/digital-tools", icon: "sparkle",
   },
   {
-    id: "apps", title: "Apps", description: "Cozy tools in development for your phone.",
+    id: "apps", title: "Apps", description: "ReadyToTurn and ReadyToRoll — live now, $19.99 one-time each.",
     to: "/apps", icon: "wrench",
   },
   {
