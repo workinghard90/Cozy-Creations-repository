@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "app": "website",
+  "version": "2026.12.19",
+  "build": "static",
+  "status": "ok",
+  "features": ["shop", "logbooks", "toolkit"]
+}
