@@ -13,6 +13,7 @@ const FOOTER_LINKS = [
   { to: "/books/logbooks-journals/vehicle-maintenance-logbook", label: "Preview Vehicle Logbook" },
   { to: "/artwork-and-gifts", label: "Artwork & Gifts" },
   { to: "/about", label: "About" },
+  { to: "/start-here", label: "Start Here" },
   { to: "/contact", label: "Contact & Updates" },
   { to: "/privacy", label: "Privacy Policy" },
 ] as const;

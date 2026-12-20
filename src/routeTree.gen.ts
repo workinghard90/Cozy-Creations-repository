@@ -25,6 +25,8 @@ import { Route as BooksLogbooksJournalsRouteImport } from './routes/books/logboo
 import { Route as BooksOtherBooksRouteImport } from './routes/books/other-books'
 import { Route as BooksStorybooksRouteImport } from './routes/books/storybooks'
 import { Route as BooksCollectionProductRouteImport } from './routes/books/$collection/$product'
+import { Route as StartHereIndexRouteImport } from './routes/start-here/index'
+import { Route as StartHereProductRouteImport } from './routes/start-here/$product'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -106,6 +108,16 @@ const BooksCollectionProductRoute = BooksCollectionProductRouteImport.update({
   path: '/books/$collection/$product',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StartHereIndexRoute = StartHereIndexRouteImport.update({
+  id: '/start-here/',
+  path: '/start-here/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartHereProductRoute = StartHereProductRouteImport.update({
+  id: '/start-here/$product',
+  path: '/start-here/$product',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/apps/': typeof AppsIndexRoute
@@ -124,6 +136,8 @@ export interface FileRoutesByFullPath {
   '/books/other-books': typeof BooksOtherBooksRoute
   '/books/storybooks': typeof BooksStorybooksRoute
   '/books/$collection/$product': typeof BooksCollectionProductRoute
+  '/start-here/': typeof StartHereIndexRoute
+  '/start-here/$product': typeof StartHereProductRoute
 }
 export interface FileRoutesByTo {
   '/apps': typeof AppsIndexRoute
@@ -142,6 +156,8 @@ export interface FileRoutesByTo {
   '/books/other-books': typeof BooksOtherBooksRoute
   '/books/storybooks': typeof BooksStorybooksRoute
   '/books/$collection/$product': typeof BooksCollectionProductRoute
+  '/start-here': typeof StartHereIndexRoute
+  '/start-here/$product': typeof StartHereProductRoute
 }
 export interface FileRoutesById {
   '/apps/': typeof AppsIndexRoute
@@ -161,6 +177,8 @@ export interface FileRoutesById {
   '/books/other-books': typeof BooksOtherBooksRoute
   '/books/storybooks': typeof BooksStorybooksRoute
   '/books/$collection/$product': typeof BooksCollectionProductRoute
+  '/start-here/': typeof StartHereIndexRoute
+  '/start-here/$product': typeof StartHereProductRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,6 +199,8 @@ export interface FileRouteTypes {
     | '/books/other-books'
     | '/books/storybooks'
     | '/books/$collection/$product'
+    | '/start-here/'
+    | '/start-here/$product'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/apps'
@@ -199,6 +219,8 @@ export interface FileRouteTypes {
     | '/books/other-books'
     | '/books/storybooks'
     | '/books/$collection/$product'
+    | '/start-here'
+    | '/start-here/$product'
   id:
     | '/apps/'
     | '/digital-tools'
@@ -217,6 +239,8 @@ export interface FileRouteTypes {
     | '/books/other-books'
     | '/books/storybooks'
     | '/books/$collection/$product'
+    | '/start-here/'
+    | '/start-here/$product'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -236,6 +260,8 @@ export interface RootRouteChildren {
   BooksOtherBooksRoute: typeof BooksOtherBooksRoute
   BooksStorybooksRoute: typeof BooksStorybooksRoute
   BooksCollectionProductRoute: typeof BooksCollectionProductRoute
+  StartHereIndexRoute: typeof StartHereIndexRoute
+  StartHereProductRoute: typeof StartHereProductRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,6 +378,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksCollectionProductRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/start-here/': {
+      id: '/start-here/'
+      path: '/start-here'
+      fullPath: '/start-here/'
+      preLoaderRoute: typeof StartHereIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start-here/$product': {
+      id: '/start-here/$product'
+      path: '/start-here/$product'
+      fullPath: '/start-here/$product'
+      preLoaderRoute: typeof StartHereProductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -372,6 +412,8 @@ const rootRouteChildren: RootRouteChildren = {
   BooksOtherBooksRoute: BooksOtherBooksRoute,
   BooksStorybooksRoute: BooksStorybooksRoute,
   BooksCollectionProductRoute: BooksCollectionProductRoute,
+  StartHereIndexRoute: StartHereIndexRoute,
+  StartHereProductRoute: StartHereProductRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

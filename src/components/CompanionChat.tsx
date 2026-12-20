@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { answerCompanion, GREETING, QUICK_QUESTIONS } from "./companionHelp";
 
 /**
  * Cozy Companion — free, rule-based site helper ($0, no paid AI, no tracking).
@@ -9,29 +10,9 @@ import { useEffect, useRef, useState } from "react";
  */
 type Msg = { from: "companion" | "visitor"; text: string; link?: { href: string; label: string } };
 
-const SUPPORT = "cozycreationsbyautumn@gmail.com";
-
-const RULES: { match: RegExp; reply: Msg }[] = [
-  { match: /ready ?to ?turn|maintenance app|turnover app/i, reply: { from: "companion", text: "ReadyToTurn is the maintenance & turnover records app for iPhone, Android, and desktop browser — properties, jobs, checklists, photos, and parts together, then export a clean PDF. $19.99 one-time; records stay on your device/browser, so back up regularly.", link: { href: "https://payhip.com/b/3J4zV", label: "Get ReadyToTurn" } } },
-  { match: /ready ?to ?roll|auto|car|vehicle app/i, reply: { from: "companion", text: "ReadyToRoll is the personal vehicle repair record app for iPhone, Android, and desktop browser — services, parts, costs, photos, and PDF records. $19.99 one-time; records stay on your device/browser, so back up regularly.", link: { href: "https://payhip.com/b/cS97j", label: "Get ReadyToRoll" } } },
-  { match: /toolkit|punch|forms?|walkthrough|handoff/i, reply: { from: "companion", text: "The Maintenance & Turnover Toolkit is five reusable printable/fillable forms: room-by-room walkthrough, repair punch list, parts & measurements, final checks, and handoff. $14.99 — 25% off with code ProductLaunchSale through Dec 31, 2026.", link: { href: "https://payhip.com/b/yP0NK", label: "See the Toolkit" } } },
-  { match: /free|sample/i, reply: { from: "companion", text: "Yes — the Repair Punch List sample is free, so you can try a Toolkit form before buying.", link: { href: "https://payhip.com/b/n1Ope", label: "Get the free sample" } } },
-  { match: /logbook|mileage|business mileage/i, reply: { from: "companion", text: "Printed logbooks are on Amazon: Vehicle Maintenance Logbook ($9.99 paperback / $15.99 hardcover) and Business Mileage Logbook ($9.99). See the Books & Logbooks page for current links.", link: { href: "/books-and-logbooks", label: "Books & Logbooks" } } },
-  { match: /pip|children|coloring|storybook|book/i, reply: { from: "companion", text: "Cozy also makes children's storybooks and coloring books, including Pip's Cloud Magic. Browse the books page for what's available now.", link: { href: "/books-and-logbooks", label: "Browse books" } } },
-  { match: /price|cost|how much|sale|discount|code/i, reply: { from: "companion", text: "Apps are $19.99 one-time each (no subscription). The Toolkit is $14.99, with 25% off using ProductLaunchSale through Dec 31, 2026. Logbooks start at $9.99 on Amazon.", link: { href: "/shop", label: "Visit the shop" } } },
-  { match: /refund|return|guarantee/i, reply: { from: "companion", text: `Apps come with a 30-day any-reason refund. Email ${SUPPORT} with your order details and Autumn will sort it out.`, link: { href: `mailto:${SUPPORT}`, label: "Email support" } } },
-  { match: /install|download|android|iphone|ios|desktop|apk/i, reply: { from: "companion", text: "After purchase, your Payhip download includes step-by-step instructions: Android installs from the included APK file, iPhone and desktop use the browser version (link is in your buyer files). Keep your backup file safe and don't uninstall without backing up first." } },
-  { match: /backup|sync|cloud|privacy|data|account/i, reply: { from: "companion", text: "No account and no cloud sync — your records stay on your device/browser. Use the in-app backup regularly; restoring merges without duplicates. This chat also sends nothing anywhere." } },
-  { match: /support|help|contact|email|human|autumn/i, reply: { from: "companion", text: `For anything I can't answer, email Autumn at ${SUPPORT} — that's the one support inbox.`, link: { href: `mailto:${SUPPORT}`, label: "Email Autumn" } } },
-  { match: /shop|buy|products?|what.*(sell|offer)/i, reply: { from: "companion", text: "Cozy Creations by Autumn makes practical logbooks, the Maintenance & Turnover Toolkit forms, the ReadyToTurn and ReadyToRoll apps, and children's/coloring books.", link: { href: "/shop", label: "Visit the shop" } } },
-];
-
-const QUICK = ["What's ReadyToTurn?", "What's in the Toolkit?", "Is there a free sample?", "Prices?", "Refunds?"];
-const GREETING: Msg = { from: "companion", text: "Hi, I'm the Cozy Companion 💜 Ask me about the apps, Toolkit, logbooks, prices, or refunds — or tap a question below." };
-
 export function CompanionChat() {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: "companion", text: GREETING }]);
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<"checking" | "ok" | "unknown">("checking");
   const listRef = useRef<HTMLDivElement>(null);
@@ -52,8 +33,7 @@ export function CompanionChat() {
   function ask(raw: string) {
     const q = raw.trim();
     if (!q) return;
-    const hit = RULES.find((r) => r.match.test(q));
-    const reply: Msg = hit ? hit.reply : { from: "companion", text: `I don't have that one yet. Email Autumn at ${SUPPORT} and she'll help directly.`, link: { href: `mailto:${SUPPORT}`, label: "Email Autumn" } };
+    const reply: Msg = { from: "companion", ...answerCompanion(q) };
     setMsgs((m) => [...m, { from: "visitor", text: q }, reply]);
     setInput("");
   }
@@ -85,13 +65,13 @@ export function CompanionChat() {
             ))}
           </div>
           <div className="flex flex-wrap gap-1.5 px-4 pb-2">
-            {QUICK.map((q) => (
+            {QUICK_QUESTIONS.map((q) => (
               <button key={q} type="button" onClick={() => ask(q)} className="rounded-full border border-gold bg-cream px-2.5 py-1 text-xs font-bold text-ink hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-red">{q}</button>
             ))}
           </div>
           <form className="flex gap-2 border-t border-gold/40 px-3 py-3" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
             <label className="sr-only" htmlFor="companion-input">Ask the Cozy Companion</label>
-            <input id="companion-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }} placeholder="Ask about apps, forms, prices…" className="min-h-11 flex-1 rounded-full border-2 border-gold/60 bg-white px-4 text-sm text-ink placeholder:text-ink-soft focus-visible:outline-2 focus-visible:outline-red" />
+            <input id="companion-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }} placeholder="Ask: compare, start, backup, prices…" className="min-h-11 flex-1 rounded-full border-2 border-gold/60 bg-white px-4 text-sm text-ink placeholder:text-ink-soft focus-visible:outline-2 focus-visible:outline-red" />
             <button type="submit" className="min-h-11 rounded-full bg-red px-4 text-sm font-bold text-cream hover:bg-red-deep focus-visible:outline-2 focus-visible:outline-red">Ask</button>
           </form>
           <p className="px-4 pb-3 text-[11px] leading-snug text-ink-soft">Free on-site helper — answers from Cozy product info, nothing you type is sent or stored.</p>

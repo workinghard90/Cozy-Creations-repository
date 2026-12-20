@@ -69,6 +69,7 @@ function ShopPage() {
           </ul>
         </nav>
         <div className="mt-6 sm:mt-9"><ToolkitCard /></div>
+        <p className="mt-6 text-ink/85">Already bought something? <Link to="/start-here" className="font-bold text-red underline decoration-gold underline-offset-4">Start Here</Link> — open it, back up your records, get help.</p>
       </Container>
     </main>
   );
