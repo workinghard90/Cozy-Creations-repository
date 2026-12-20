@@ -188,10 +188,10 @@ export const products: CatalogProduct[] = [
     seriesId: "cloudmeadow-coloring-adventures",
     slug: "pips-cloud-magic-coloring-book",
     collectionId: "coloring-books",
-    title: "Pip's Cloud Magic Coloring Book",
+    title: "Pip's Cloud Magic: Coloring Book",
     description:
-      "The first book in Cloudmeadow Coloring Adventures™ has been proofed, corrected, and is ready for print. The series update is awaiting approval, and publication is pending. Planned paperback price: $9.99.",
-    status: "coming-soon",
+      "The first book in Cloudmeadow Coloring Adventures™ is now available in paperback. Color your way through Pip's world in Cloudmeadow. $9.99 on Amazon.",
+    status: "available",
     specs: ["8.5 × 11 in paperback", "40 coloring scenes", "Blank reverse pages", "Black-and-white interior"],
     featured: true,
     inside: ["40 coloring scenes, from simple to more detailed designs", "Blank reverse pages", "8.5 × 11 inch black-and-white interior"],
@@ -202,19 +202,23 @@ export const products: CatalogProduct[] = [
       { src: "/samples/pips-cloud-magic-coloring-book/Pip_36.png", caption: "Coloring page preview 4", alt: "Fourth selected Pip's Cloud Magic coloring page preview" },
     ],
     coverAsset: "/covers/pips-cloud-magic-coloring-book.webp",
-    // amazonUrl: set ONLY once a verified Amazon listing URL exists — never before.
+    amazonUrl: "https://www.amazon.com/dp/B0HWW6XT97",
+    amazonLabel: "Buy paperback on Amazon · $9.99",
   },
   {
     id: "pip-and-the-upside-down-rain",
     seriesId: "cloudmeadow-chronicles",
     slug: "pip-and-the-upside-down-rain",
     collectionId: "storybooks",
-    title: "The Missing Rainbow",
+    title: "Pip’s Cloud Magic: The Missing Rainbow",
     description:
-      "Pip and his friends set out to discover why their rainbow has lost its glow. Cloudmeadow Chronicles™ is in series review, and The Missing Rainbow is awaiting its physical proof. Planned price: $12.99.",
-    status: "coming-soon",
-    // specs: none confirmed yet — add only what the owner confirms.
-    // coverAsset / amazonUrl: reserved until real, verified assets exist.
+      "Pip and his friends set out to discover why their rainbow has lost its glow. Now available in paperback. $12.99 on Amazon.",
+    status: "available",
+    specs: ["Paperback"],
+    amazonUrl: "https://www.amazon.com/dp/B0HWQMPZ8B",
+    amazonLabel: "Buy paperback on Amazon · $12.99",
+    coverAsset: "/covers/pips-cloud-magic-the-missing-rainbow.webp",
+    // Slug/id stay stable for existing links.
   },
   {
     id: "vehicle-maintenance-logbook",

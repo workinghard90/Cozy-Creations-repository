@@ -101,7 +101,7 @@ const RULES: Rule[] = [
     "Printed logbooks are on Amazon: Vehicle Maintenance Logbook ($9.99 paperback / $15.99 hardcover — same inside, hardcover lasts longer in a glove box) and Business Mileage Logbook ($9.99). See Books & Logbooks for current listing links.",
     { href: "/books-and-logbooks", label: "Books & Logbooks" }),
   r(/pip|children|coloring|storybook|\bbooks?\b/i,
-    "Cozy also makes children's storybooks and coloring books. Browse Books & Logbooks for what's available now — that page carries the current links.",
+    "Both Pip books are available in paperback on Amazon: Pip's Cloud Magic: Coloring Book ($9.99) and Pip’s Cloud Magic: The Missing Rainbow ($12.99). Browse Books & Logbooks for the current links.",
     { href: "/books-and-logbooks", label: "Browse books" }),
 
   // Money.
